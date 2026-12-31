@@ -1,4 +1,4 @@
-const CACHE_NAME = "rocky-hub-v8";
+const CACHE_NAME = "rocky-hub-v12";
 const ASSETS = [
   "./",
   "./index.html",

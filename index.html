@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
-  <title>Лёня | Rocky & TapMonika Studio v7</title>
+  <title>Лёня | Rocky & TapMonika Studio v12</title>
   <style>
     :root {
       --bg: #05070e;
@@ -317,9 +317,257 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 22px; }
+  
+    .greeting-pill {
+      display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent);
+      margin-bottom: 4px; letter-spacing: 0.02em;
+    }
+    .quick-socials {
+      display: flex; gap: 7px; margin: 10px 0 12px; flex-wrap: wrap;
+    }
+    .q-soc {
+      width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center;
+      background: var(--surface-strong); border: 1px solid var(--border);
+      text-decoration: none; font-size: 17px; transition: transform 0.15s ease;
+    }
+    .q-soc:active { transform: scale(0.9); }
+    .sort-row { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+    .sort-select {
+      flex: 1; padding: 7px 10px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-strong); color: var(--text); font-size: 11.5px; font-weight: 700; outline: none;
+    }
+    .edit-btn {
+      flex: 0 0 auto; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.14);
+      color: var(--accent); border-radius: 10px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .sec-btn {
+      width: 100%; padding: 10px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--surface-strong); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .clicker-box {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 14px; border-radius: 16px; background: var(--surface-glass); border: 1px solid var(--border);
+    }
+    .tap-btn {
+      width: 116px; height: 116px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.4);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-4));
+      color: #fff; font-size: 40px; cursor: pointer; box-shadow: 0 12px 30px rgba(56,189,248,0.35);
+      transition: transform 0.08s ease; user-select: none;
+    }
+    .tap-btn:active { transform: scale(0.92); }
+    .setup-list { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--muted); }
+    .setup-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .setup-item:last-child { border-bottom: none; }
+    .setup-item b { color: var(--text); }
+  
+    /* === АДМИН-ПАНЕЛЬ === */
+    .admin-lock-btn {
+      border: 1px solid rgba(244,63,94,0.45);
+      background: rgba(244,63,94,0.14);
+      color: #fb7185;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-lock-btn.unlocked {
+      border-color: rgba(34,197,94,0.55);
+      background: rgba(34,197,94,0.16);
+      color: #4ade80;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .admin-kpi {
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .admin-kpi b { display: block; font-size: 18px; color: var(--accent); }
+    .admin-kpi span { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .admin-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .admin-row label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .admin-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .admin-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .admin-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+    .admin-btn.danger {
+      border-color: rgba(244,63,94,0.5);
+      background: rgba(244,63,94,0.16);
+      color: #fb7185;
+    }
+    .admin-video-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .admin-video-item:last-child { border-bottom: none; }
+    .admin-video-item .av-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .admin-pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .admin-pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: transparent;
+      transition: background 0.15s ease;
+    }
+    .admin-pin-dot.filled { background: var(--accent); }
+    .admin-numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .admin-numpad button {
+      padding: 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-glass);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-numpad button:active { transform: scale(0.94); }
+    .admin-banner {
+      background: linear-gradient(135deg, rgba(244,63,94,0.22), rgba(168,85,247,0.22));
+      border: 1px solid rgba(244,63,94,0.45);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+  
+    /* === v12 ULTIMATE === */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-4));
+      z-index: 300; transition: width 0.08s linear;
+    }
+    #to-top-btn {
+      position: fixed; right: 16px; bottom: 84px; z-index: 60;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-size: 18px; font-weight: 900;
+      display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(56,189,248,0.4);
+      opacity: 0; pointer-events: none; transform: translateY(12px);
+      transition: all 0.2s ease;
+    }
+    #to-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .countdown-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(56,189,248,0.16));
+      border: 1px solid rgba(168,85,247,0.4);
+      border-radius: 14px; padding: 8px 12px; margin-bottom: 10px;
+      font-size: 11.5px; font-weight: 700;
+    }
+    .countdown-pill b { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .ach-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .ach-card {
+      background: var(--surface-glass); border: 1px solid var(--border);
+      border-radius: 14px; padding: 9px; text-align: center; opacity: 0.45;
+      transition: all 0.2s ease;
+    }
+    .ach-card.unlocked { opacity: 1; border-color: var(--accent); background: rgba(56,189,248,0.12); }
+    .ach-card .ai { font-size: 20px; margin-bottom: 2px; }
+    .ach-card .at { font-size: 11px; font-weight: 800; color: var(--text); }
+    .ach-card .ad { font-size: 9.5px; color: var(--muted); }
+    .font-switch { display: flex; gap: 6px; margin-top: 6px; }
+    .font-switch button {
+      flex: 1; padding: 7px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-strong); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .font-switch button.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+    body.fs-sm { font-size: 13px; }
+    body.fs-lg { font-size: 17px; }
+    .idea-box {
+      background: var(--surface-glass); border: 1px dashed var(--accent);
+      border-radius: 14px; padding: 11px; font-size: 13px; font-weight: 700;
+      text-align: center; margin-bottom: 8px; min-height: 44px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sched-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+    .sched-row:last-child { border-bottom: none; }
+    .upgrade-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; margin-top: 4px; }
+    .up-btn {
+      padding: 8px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-strong); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .up-btn:active { transform: scale(0.95); }
+    .collab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .confetti-piece {
+      position: fixed; width: 8px; height: 8px; z-index: 400; pointer-events: none;
+      border-radius: 2px; animation: fallConfetti 1.8s linear forwards;
+    }
+    @keyframes fallConfetti {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
   </style>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
+  <div id="scroll-progress"></div>
+  <button id="to-top-btn" type="button" aria-label="Наверх">↑</button>
   <canvas id="snow-canvas"></canvas>
   <div class="bg-scene" aria-hidden="true">
     <div class="orb orb-1"></div>
@@ -331,9 +579,12 @@
   <div class="app">
     <header class="hero">
       <div class="hero-top">
-        <span class="status-pill"><span class="pulse-dot"></span> Hub v7 • Full</span>
+        <span class="status-pill"><span class="pulse-dot"></span> Hub v12 • Ultimate</span>
         <div class="top-actions">
+          <button id="admin-open-btn" class="admin-lock-btn" type="button" title="Админ-панель">🛡️</button>
           <button id="random-btn" class="icon-btn" type="button" title="Случайное видео">🎲</button>
+          <button id="confetti-btn" class="icon-btn" type="button" title="Конфетти!">🎉</button>
+          <button id="share-hub-btn" class="icon-btn" type="button" title="Поделиться хабом">📤</button>
           <button id="snow-btn" class="icon-btn" type="button" title="Снег">❄️</button>
           <button id="sfx-btn" class="icon-btn" type="button" title="Звуки кликов">🔊</button>
           <button id="compact-btn" class="icon-btn" type="button" title="Компактный вид">▦</button>
@@ -360,6 +611,16 @@
         </div>
       </div>
 
+            <div class="greeting-pill" id="greeting-pill">Привет!</div>
+      <div class="countdown-pill"><span>🔴 До следующего стрима / видео:</span><b id="stream-countdown">00:00:00</b></div>
+      <div class="quick-socials" aria-label="Быстрые ссылки">
+        <a class="q-soc" href="https://t.me/Lenya_2014" target="_blank" rel="noopener noreferrer" title="Telegram">✈️</a>
+        <a class="q-soc" href="https://youtube.com/@rockylenya" target="_blank" rel="noopener noreferrer" title="YouTube">▶️</a>
+        <a class="q-soc" href="https://tiktok.com/@topa_leka" target="_blank" rel="noopener noreferrer" title="TikTok">🎵</a>
+        <a class="q-soc" href="https://twitch.tv/tapmonika_live" target="_blank" rel="noopener noreferrer" title="Twitch">🟣</a>
+        <a class="q-soc" href="https://discord.gg/sAYWrFsh4" target="_blank" rel="noopener noreferrer" title="Discord">💬</a>
+        <a class="q-soc" href="https://github.com/ritkanumber1-sketch/monika-clicker" target="_blank" rel="noopener noreferrer" title="GitHub">💻</a>
+      </div>
       <div class="stats-row">
         <div class="stat"><div class="stat-num" id="stat-videos">38</div><div class="stat-lbl">Видео</div></div>
         <div class="stat"><div class="stat-num" id="stat-favs">0</div><div class="stat-lbl">Избранное</div></div>
@@ -387,7 +648,17 @@
         <button class="tag-chip" data-t="Обзор" type="button">#Обзор</button>
         <button class="tag-chip" data-t="Shorts" type="button">#Shorts</button>
       </div>
+      <div class="sort-row">
+        <span style="font-size:11px;color:var(--muted);font-weight:700;">Сортировка:</span>
+        <select id="sort-select" class="sort-select">
+          <option value="default">По умолчанию</option>
+          <option value="views">Топ по просмотрам</option>
+          <option value="az">По алфавиту (А–Я)</option>
+        </select>
+      </div>
     </header>
+
+    <div id="admin-public-banner" class="admin-banner hidden"><span id="admin-public-banner-text"></span></div>
 
     <!-- Недавние видео -->
     <div id="recent-box" class="hidden">
@@ -438,6 +709,81 @@
         <div id="faq-list"></div>
       </div>
 
+      
+      <div class="panel">
+        <h3>🐾 Мини-кликер TapMonika <span class="count" id="clicker-best">Рекорд: 0</span></h3>
+        <div class="clicker-box">
+          <div style="font-size:26px;font-weight:900;" id="clicker-score">0</div>
+          <button type="button" class="tap-btn" id="tap-btn" aria-label="Тап!">🐱</button>
+          <div style="font-size:11px;color:var(--muted);" id="clicker-power">Сила тапа: +1 • Авто: 0/сек</div>
+          <div class="upgrade-row">
+            <button type="button" class="up-btn" id="up-tap-btn">⚡ +1 к тапу (50)</button>
+            <button type="button" class="up-btn" id="up-auto-btn">🤖 Автокликер (100)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🎥 Мой сетап</h3>
+        <div class="setup-list">
+          <div class="setup-item"><span>Основной смартфон</span><b>Xiaomi Redmi 15C (256 ГБ)</b></div>
+          <div class="setup-item"><span>Второй смартфон</span><b>Samsung Galaxy Z Fold 3 5G</b></div>
+          <div class="setup-item"><span>Камера</span><b>Sony Cyber-shot DSC-HX50</b></div>
+          <div class="setup-item"><span>Интро / аутро</span><b>Экшен-камера + штатив</b></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>💾 Резервная копия (Экспорт / Импорт)</h3>
+        <div class="backup-row">
+          <button id="export-btn" class="sec-btn" type="button">⬇ Скачать JSON</button>
+          <button id="import-btn" class="sec-btn" type="button">⬆ Загрузить JSON</button>
+        </div>
+        <input id="import-file" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+
+      
+      <div class="panel">
+        <h3>💡 Генератор идей для видео</h3>
+        <div class="idea-box" id="idea-box">Нажми кнопку, чтобы получить идею!</div>
+        <button id="idea-gen-btn" class="sec-btn" type="button">🎲 Случайная идея</button>
+      </div>
+
+      <div class="panel">
+        <h3>🏆 Стена достижений (Ачивки)</h3>
+        <div class="ach-grid" id="ach-grid">
+          <div class="ach-card" id="ach-tap"><div class="ai">🐾</div><div class="at">Тапер</div><div class="ad">10 тапов в TapMonika</div></div>
+          <div class="ach-card" id="ach-view"><div class="ai">🎬</div><div class="at">Зритель</div><div class="ad">Посмотри любое видео</div></div>
+          <div class="ach-card" id="ach-night"><div class="ai">🌙</div><div class="at">Сова</div><div class="ad">Зайди ночью (23–05)</div></div>
+          <div class="ach-card" id="ach-conf"><div class="ai">🎉</div><div class="at">Праздник</div><div class="ad">Запусти конфетти</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>📅 Расписание выходов</h3>
+        <div class="sched-row"><span>Среда</span><b>Shorts / Обзор техники</b></div>
+        <div class="sched-row"><span>Пятница</span><b>Стрим Twitch (tapmonika_live)</b></div>
+        <div class="sched-row"><span>Воскресенье</span><b>Большое видео / Игры</b></div>
+      </div>
+
+      <div class="panel">
+        <h3>🔤 Размер текста</h3>
+        <div class="font-switch" id="font-switch">
+          <button type="button" data-fs="sm">Мелкий</button>
+          <button type="button" data-fs="md" class="active">Обычный</button>
+          <button type="button" data-fs="lg">Крупный</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🤝 Сотрудничество и связь</h3>
+        <div style="font-size:12px;color:var(--muted);">По вопросам рекламы, коллабов и обзоров пиши напрямую:</div>
+        <div class="collab-row">
+          <a class="sec-btn" style="text-align:center;text-decoration:none;" href="https://t.me/Lenya_2014" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
+          <button id="copy-collab-btn" class="sec-btn" type="button">📋 Копировать</button>
+        </div>
+      </div>
+
       <div class="panel">
         <h3>⚙️ Управление данными</h3>
         <button id="reset-all-btn" class="danger-btn" type="button">🗑 Сбросить все настройки, заметки и кэш</button>
@@ -467,7 +813,104 @@
     </section>
 
     <div id="empty-state" class="empty hidden">По этому запросу ничего не найдено.</div>
-    <div class="footer">Rocky &amp; TapMonika Studio • Mobile v7 (Full) • 2026</div>
+    <div class="footer">Rocky &amp; TapMonika Studio • Mobile v12 (Ultimate • Admin + TG + APK) • 2026</div>
+  </div>
+
+  
+  <!-- Модалка входа в Админ-панель (ПИН-код) -->
+  <div id="admin-pin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Вход в админ-панель">
+    <div class="modal-box" style="max-width:340px;">
+      <div class="modal-head">
+        <div class="modal-title">🛡️ Вход в админ-панель</div>
+        <button id="admin-pin-close" class="modal-close" type="button">×</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <div style="font-size:12px;color:var(--muted);">Введи 4-значный ПИН-код<br>(по умолчанию: <b>1234</b>)</div>
+        <div class="admin-pin-dots" id="admin-pin-dots">
+          <div class="admin-pin-dot"></div>
+          <div class="admin-pin-dot"></div>
+          <div class="admin-pin-dot"></div>
+          <div class="admin-pin-dot"></div>
+        </div>
+        <div id="admin-pin-err" style="font-size:12px;color:#fb7185;min-height:16px;font-weight:700;"></div>
+        <div class="admin-numpad" id="admin-numpad">
+          <button type="button" data-k="1">1</button>
+          <button type="button" data-k="2">2</button>
+          <button type="button" data-k="3">3</button>
+          <button type="button" data-k="4">4</button>
+          <button type="button" data-k="5">5</button>
+          <button type="button" data-k="6">6</button>
+          <button type="button" data-k="7">7</button>
+          <button type="button" data-k="8">8</button>
+          <button type="button" data-k="9">9</button>
+          <button type="button" data-k="clr">C</button>
+          <button type="button" data-k="0">0</button>
+          <button type="button" data-k="del">⌫</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Сама Админ-панель -->
+  <div id="admin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Админ-панель">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">🛡️ Админ-панель RockyHub</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="admin-logout-btn" class="p-btn" type="button" title="Заблокировать">🔒 Выйти</button>
+          <button id="admin-close" class="modal-close" type="button">×</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="admin-grid">
+          <div class="admin-kpi"><b id="adm-kpi-videos">0</b><span>Всего видео</span></div>
+          <div class="admin-kpi"><b id="adm-kpi-user">0</b><span>Моих загрузок</span></div>
+          <div class="admin-kpi"><b id="adm-kpi-views">0</b><span>Просмотров</span></div>
+          <div class="admin-kpi"><b id="adm-kpi-clicks">0</b><span>Тапов TapMonika</span></div>
+        </div>
+
+        <div class="admin-row">
+          <label>✏️ Название, описание и буква аватарки</label>
+          <input id="adm-title" class="admin-input" type="text" placeholder="Название сайта" />
+          <input id="adm-tagline" class="admin-input" type="text" placeholder="Описание (tagline)" />
+          <input id="adm-avatar" class="admin-input" type="text" maxlength="2" placeholder="Буква/эмодзи на аватарке (напр. Л)" />
+          <div class="admin-actions">
+            <button id="adm-save-profile" class="admin-btn primary" type="button">💾 Сохранить шапку</button>
+          </div>
+        </div>
+
+        <div class="admin-row">
+          <label>📢 Объявление (баннер на главной)</label>
+          <input id="adm-banner" class="admin-input" type="text" placeholder="Оставь пустым, чтобы скрыть баннер..." />
+          <div class="admin-actions">
+            <button id="adm-save-banner" class="admin-btn primary" type="button">Показать / Скрыть</button>
+          </div>
+        </div>
+
+        <div class="admin-row">
+          <label>🎬 Управление моими видео</label>
+          <div id="adm-videos-list" style="max-height:160px;overflow-y:auto;"></div>
+        </div>
+
+        <div class="admin-row">
+          <label>🔐 Сменить ПИН-код админки (4 цифры)</label>
+          <div style="display:flex;gap:6px;">
+            <input id="adm-new-pin" class="admin-input" type="password" inputmode="numeric" maxlength="4" placeholder="Новый ПИН (4 цифры)" />
+            <button id="adm-save-pin" class="admin-btn primary" style="flex:0 0 auto;min-width:100px;" type="button">Сменить</button>
+          </div>
+        </div>
+
+        <div class="admin-row">
+          <label>🛠️ Быстрые действия</label>
+          <div class="admin-actions">
+            <button id="adm-clear-views" class="admin-btn" type="button">Обнулить просмотры</button>
+            <button id="adm-clear-clicker" class="admin-btn" type="button">Сбросить TapMonika</button>
+            <button id="adm-export-json" class="admin-btn" type="button">⬇ Экспорт JSON</button>
+            <button id="adm-reset-all" class="admin-btn danger" type="button">🗑 Полный сброс</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Модалка загрузки видео -->
@@ -1727,6 +2170,551 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
+  </script>
+
+  <script>
+    (function() {
+      // Telegram Mini App
+      let tgUser = "";
+      if (window.Telegram && window.Telegram.WebApp) {
+        try {
+          const tg = window.Telegram.WebApp;
+          tg.ready();
+          tg.expand();
+          if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
+            tgUser = tg.initDataUnsafe.user.first_name;
+          }
+        } catch(e) {}
+      }
+
+      // Приветствие по времени суток
+      const gEl = document.getElementById("greeting-pill");
+      if (gEl) {
+        const h = new Date().getHours();
+        let gr = "Добрый вечер";
+        if (h >= 5 && h < 12) gr = "Доброе утро";
+        else if (h >= 12 && h < 18) gr = "Добрый день";
+        else if (h >= 23 || h < 5) gr = "Не спишь? Ночной режим";
+        gEl.textContent = tgUser ? `${gr}, ${tgUser}! 👋` : `${gr}! 👋`;
+      }
+
+      // Мини-кликер TapMonika
+      let score = parseInt(localStorage.getItem("mhub-v9-score") || "0", 10);
+      let best = parseInt(localStorage.getItem("mhub-v9-best") || "0", 10);
+      const sEl = document.getElementById("clicker-score");
+      const bEl = document.getElementById("clicker-best");
+      const tapBtn = document.getElementById("tap-btn");
+      function updClicker() {
+        if (sEl) sEl.textContent = score;
+        if (bEl) bEl.textContent = `Рекорд: ${best}`;
+      }
+      updClicker();
+      if (tapBtn) {
+        tapBtn.addEventListener("click", () => {
+          score++;
+          if (score > best) { best = score; localStorage.setItem("mhub-v9-best", String(best)); }
+          localStorage.setItem("mhub-v9-score", String(score));
+          updClicker();
+        });
+      }
+
+      // Экспорт / Импорт JSON
+      const expBtn = document.getElementById("export-btn");
+      const impBtn = document.getElementById("import-btn");
+      const impFile = document.getElementById("import-file");
+      if (expBtn) {
+        expBtn.addEventListener("click", () => {
+          const data = {};
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith("mhub-")) data[k] = localStorage.getItem(k);
+          }
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = "rockyhub-backup.json"; a.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+      if (impBtn && impFile) {
+        impBtn.addEventListener("click", () => impFile.click());
+        impFile.addEventListener("change", e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const obj = JSON.parse(String(reader.result));
+              Object.entries(obj).forEach(([k, v]) => {
+                if (typeof v === "string") localStorage.setItem(k, v);
+              });
+              alert("Бэкап загружен! Страница обновится.");
+              location.reload();
+            } catch(err) {
+              alert("Ошибка чтения JSON-файла");
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      // Сортировка карточек в сетке
+      const sortSel = document.getElementById("sort-select");
+      if (sortSel) {
+        sortSel.addEventListener("change", () => {
+          const mode = sortSel.value;
+          const applySort = (id, isShort) => {
+            const box = document.getElementById(id);
+            if (!box) return;
+            const items = Array.from(box.children);
+            items.sort((a, b) => {
+              const tA = (a.querySelector(isShort ? ".stitle" : ".vtitle")?.textContent || "").toLowerCase();
+              const tB = (b.querySelector(isShort ? ".stitle" : ".vtitle")?.textContent || "").toLowerCase();
+              const vA = parseInt((a.querySelector(isShort ? ".sviews" : ".vmeta")?.textContent || "0").replace(/\D+/g, ""), 10) || 0;
+              const vB = parseInt((b.querySelector(isShort ? ".sviews" : ".vmeta")?.textContent || "0").replace(/\D+/g, ""), 10) || 0;
+              if (mode === "az") return tA.localeCompare(tB, "ru");
+              if (mode === "views") return vB - vA;
+              return 0;
+            });
+            items.forEach(el => box.appendChild(el));
+          };
+          applySort("videos", false);
+          applySort("shorts", true);
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function() {
+      const PIN_KEY = "mhub-admin-pin";
+      const PROFILE_KEY = "mhub-admin-profile";
+      const BANNER_KEY = "mhub-admin-banner";
+      let enteredPin = "";
+      let isUnlocked = false;
+
+      const openBtn = document.getElementById("admin-open-btn");
+      const pinModal = document.getElementById("admin-pin-modal");
+      const pinClose = document.getElementById("admin-pin-close");
+      const pinDots = document.querySelectorAll("#admin-pin-dots .admin-pin-dot");
+      const pinErr = document.getElementById("admin-pin-err");
+      const adminModal = document.getElementById("admin-modal");
+      const adminClose = document.getElementById("admin-close");
+      const logoutBtn = document.getElementById("admin-logout-btn");
+
+      function getPin() { return localStorage.getItem(PIN_KEY) || "1234"; }
+
+      function applyCustomProfile() {
+        try {
+          const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+          if (p) {
+            const tEl = document.getElementById("title");
+            const sEl = document.getElementById("tagline");
+            const aEl = document.getElementById("avatar-egg");
+            if (p.title && tEl) tEl.textContent = p.title;
+            if (p.tagline && sEl) sEl.textContent = p.tagline;
+            if (p.avatar && aEl) aEl.textContent = p.avatar;
+          }
+        } catch(e) {}
+        const bText = localStorage.getItem(BANNER_KEY) || "";
+        const bWrap = document.getElementById("admin-public-banner");
+        const bSpan = document.getElementById("admin-public-banner-text");
+        if (bWrap && bSpan) {
+          if (bText.trim()) {
+            bSpan.textContent = "📢 " + bText.trim();
+            bWrap.classList.remove("hidden");
+          } else {
+            bWrap.classList.add("hidden");
+          }
+        }
+      }
+
+      function updateDots() {
+        pinDots.forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
+      }
+
+      function refreshAdminDashboard() {
+        const allCount = (typeof getAllVideos === "function") ? getAllVideos().length : 0;
+        const userCount = (typeof userVideos !== "undefined") ? userVideos.length : 0;
+        const viewsSum = (typeof viewsMap !== "undefined") ? Object.values(viewsMap).reduce((a, b) => a + b, 0) : 0;
+        const taps = parseInt(localStorage.getItem("mhub-v9-score") || "0", 10);
+
+        document.getElementById("adm-kpi-videos").textContent = allCount;
+        document.getElementById("adm-kpi-user").textContent = userCount;
+        document.getElementById("adm-kpi-views").textContent = viewsSum;
+        document.getElementById("adm-kpi-clicks").textContent = taps;
+
+        const tEl = document.getElementById("title");
+        const sEl = document.getElementById("tagline");
+        const aEl = document.getElementById("avatar-egg");
+        document.getElementById("adm-title").value = tEl ? tEl.textContent : "";
+        document.getElementById("adm-tagline").value = sEl ? sEl.textContent : "";
+        document.getElementById("adm-avatar").value = aEl ? aEl.textContent : "Л";
+        document.getElementById("adm-banner").value = localStorage.getItem(BANNER_KEY) || "";
+
+        const vList = document.getElementById("adm-videos-list");
+        vList.innerHTML = "";
+        if (typeof userVideos !== "undefined" && userVideos.length) {
+          userVideos.forEach(v => {
+            const row = document.createElement("div");
+            row.className = "admin-video-item";
+            row.innerHTML = `<span class="av-title">${v.title}</span><button type="button" class="del-btn">Удалить</button>`;
+            row.querySelector(".del-btn").addEventListener("click", async () => {
+              if (typeof deleteVideoFromDB === "function") await deleteVideoFromDB(v.id);
+              userVideos = userVideos.filter(x => x.id !== v.id);
+              if (typeof render === "function") render();
+              refreshAdminDashboard();
+              if (typeof showToast === "function") showToast("Видео удалено");
+            });
+            vList.appendChild(row);
+          });
+        } else {
+          vList.innerHTML = '<div style="font-size:11.5px;color:var(--muted);">Пока нет загруженных тобой видео.</div>';
+        }
+      }
+
+      function openAdmin() {
+        enteredPin = "";
+        pinErr.textContent = "";
+        updateDots();
+        if (isUnlocked) {
+          refreshAdminDashboard();
+          adminModal.classList.remove("hidden");
+        } else {
+          pinModal.classList.remove("hidden");
+        }
+        document.body.style.overflow = "hidden";
+      }
+
+      openBtn.addEventListener("click", openAdmin);
+      pinClose.addEventListener("click", () => { pinModal.classList.add("hidden"); document.body.style.overflow = ""; });
+      adminClose.addEventListener("click", () => { adminModal.classList.add("hidden"); document.body.style.overflow = ""; });
+      logoutBtn.addEventListener("click", () => {
+        isUnlocked = false;
+        openBtn.classList.remove("unlocked");
+        adminModal.classList.add("hidden");
+        document.body.style.overflow = "";
+        if (typeof showToast === "function") showToast("Админка заблокирована");
+      });
+
+      document.getElementById("admin-numpad").addEventListener("click", e => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        const k = btn.dataset.k;
+        if (k === "clr") enteredPin = "";
+        else if (k === "del") enteredPin = enteredPin.slice(0, -1);
+        else if (enteredPin.length < 4) enteredPin += k;
+        pinErr.textContent = "";
+        updateDots();
+        if (enteredPin.length === 4) {
+          if (enteredPin === getPin()) {
+            isUnlocked = true;
+            openBtn.classList.add("unlocked");
+            pinModal.classList.add("hidden");
+            refreshAdminDashboard();
+            adminModal.classList.remove("hidden");
+          } else {
+            pinErr.textContent = "Неверный ПИН-код!";
+            enteredPin = "";
+            setTimeout(updateDots, 250);
+          }
+        }
+      });
+
+      document.getElementById("adm-save-profile").addEventListener("click", () => {
+        const p = {
+          title: document.getElementById("adm-title").value.trim(),
+          tagline: document.getElementById("adm-tagline").value.trim(),
+          avatar: document.getElementById("adm-avatar").value.trim() || "Л"
+        };
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
+        applyCustomProfile();
+        if (typeof showToast === "function") showToast("Шапка обновлена!");
+      });
+
+      document.getElementById("adm-save-banner").addEventListener("click", () => {
+        const txt = document.getElementById("adm-banner").value.trim();
+        localStorage.setItem(BANNER_KEY, txt);
+        applyCustomProfile();
+        if (typeof showToast === "function") showToast(txt ? "Баннер показан!" : "Баннер скрыт");
+      });
+
+      document.getElementById("adm-save-pin").addEventListener("click", () => {
+        const np = document.getElementById("adm-new-pin").value.trim();
+        if (!/^\d{4}$/.test(np)) {
+          if (typeof showToast === "function") showToast("ПИН должен быть из 4 цифр!");
+          return;
+        }
+        localStorage.setItem(PIN_KEY, np);
+        document.getElementById("adm-new-pin").value = "";
+        if (typeof showToast === "function") showToast("Новый ПИН сохранён!");
+      });
+
+      document.getElementById("adm-clear-views").addEventListener("click", () => {
+        if (!confirm("Обнулить счётчик просмотров?")) return;
+        if (typeof viewsMap !== "undefined") { viewsMap = {}; localStorage.setItem("mhub-v7-views", "{}"); }
+        if (typeof render === "function") render();
+        refreshAdminDashboard();
+        if (typeof showToast === "function") showToast("Просмотры обнулены");
+      });
+
+      document.getElementById("adm-clear-clicker").addEventListener("click", () => {
+        localStorage.setItem("mhub-v9-score", "0");
+        localStorage.setItem("mhub-v9-best", "0");
+        const sEl = document.getElementById("clicker-score");
+        const bEl = document.getElementById("clicker-best");
+        if (sEl) sEl.textContent = "0";
+        if (bEl) bEl.textContent = "Рекорд: 0";
+        refreshAdminDashboard();
+        if (typeof showToast === "function") showToast("TapMonika сброшен");
+      });
+
+      document.getElementById("adm-export-json").addEventListener("click", () => {
+        const exp = document.getElementById("export-btn");
+        if (exp) exp.click();
+      });
+
+      document.getElementById("adm-reset-all").addEventListener("click", () => {
+        if (!confirm("Точно сбросить ВСЕ данные, настройки, ПИН и баннер?")) return;
+        localStorage.clear();
+        location.reload();
+      });
+
+      // Apply saved profile & banner on load
+      document.addEventListener("DOMContentLoaded", () => setTimeout(applyCustomProfile, 60));
+    })();
+  </script>
+
+  <script>
+    (function() {
+      // Haptic helper
+      function haptic(style) {
+        try {
+          if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+            window.Telegram.WebApp.HapticFeedback.impactOccurred(style || "light");
+          } else if (navigator.vibrate) {
+            navigator.vibrate(style === "heavy" ? 30 : 12);
+          }
+        } catch(e) {}
+      }
+
+      // Telegram theme auto-adapt
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.colorScheme) {
+        try {
+          const scheme = window.Telegram.WebApp.colorScheme;
+          if (scheme === "light" || scheme === "dark") {
+            document.documentElement.setAttribute("data-theme", scheme);
+          }
+        } catch(e) {}
+      }
+
+      // Scroll progress bar & To-Top button
+      const prog = document.getElementById("scroll-progress");
+      const toTop = document.getElementById("to-top-btn");
+      window.addEventListener("scroll", () => {
+        const sc = document.documentElement.scrollTop || document.body.scrollTop;
+        const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        if (prog && h > 0) prog.style.width = Math.min(100, (sc / h) * 100) + "%";
+        if (toTop) toTop.classList.toggle("show", sc > 280);
+      });
+      if (toTop) toTop.addEventListener("click", () => { haptic("light"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      // Countdown to next Friday 18:00
+      const cdEl = document.getElementById("stream-countdown");
+      function updCountdown() {
+        if (!cdEl) return;
+        const now = new Date();
+        const target = new Date(now);
+        const daysToFri = (5 - now.getDay() + 7) % 7 || 7;
+        target.setDate(now.getDate() + daysToFri);
+        target.setHours(18, 0, 0, 0);
+        let diff = Math.max(0, Math.floor((target - now) / 1000));
+        const d = Math.floor(diff / 86400); diff %= 86400;
+        const hh = String(Math.floor(diff / 3600)).padStart(2, "0"); diff %= 3600;
+        const mm = String(Math.floor(diff / 60)).padStart(2, "0");
+        const ss = String(diff % 60).padStart(2, "0");
+        cdEl.textContent = d > 0 ? `${d}д ${hh}:${mm}:${ss}` : `${hh}:${mm}:${ss}`;
+      }
+      updCountdown();
+      setInterval(updCountdown, 1000);
+
+      // Confetti
+      function launchConfetti() {
+        haptic("heavy");
+        localStorage.setItem("mhub-ach-conf", "1");
+        checkAch();
+        const colors = ["#38bdf8", "#a855f7", "#2dd4bf", "#f43f5e", "#facc15", "#4ade80"];
+        for (let i = 0; i < 42; i++) {
+          const p = document.createElement("div");
+          p.className = "confetti-piece";
+          p.style.left = Math.random() * 100 + "vw";
+          p.style.top = "-12px";
+          p.style.background = colors[i % colors.length];
+          p.style.animationDuration = (1.2 + Math.random() * 1.1) + "s";
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 2400);
+        }
+      }
+      const confBtn = document.getElementById("confetti-btn");
+      if (confBtn) confBtn.addEventListener("click", launchConfetti);
+
+      // Share Hub
+      const shareHubBtn = document.getElementById("share-hub-btn");
+      if (shareHubBtn) {
+        shareHubBtn.addEventListener("click", async () => {
+          haptic("light");
+          const url = location.href;
+          if (navigator.share) { try { await navigator.share({ title: "RockyHub", url }); return; } catch(e) {} }
+          try { await navigator.clipboard.writeText(url); if (typeof showToast === "function") showToast("Ссылка на сайт скопирована!"); } catch(e) {}
+        });
+      }
+
+      // Collab copy
+      const collabBtn = document.getElementById("copy-collab-btn");
+      if (collabBtn) {
+        collabBtn.addEventListener("click", async () => {
+          haptic("light");
+          try { await navigator.clipboard.writeText("@Lenya_2014"); if (typeof showToast === "function") showToast("@Lenya_2014 скопирован!"); } catch(e) {}
+        });
+      }
+
+      // Idea Generator
+      const ideas = [
+        "Сравнение камер: Xiaomi Redmi 15C vs Samsung Galaxy Z Fold 3",
+        "Что я реально ношу в кармане каждый день (обзор сетапа)",
+        "Челлендж в Minecraft Bedrock: выжить 100 дней",
+        "Топ-5 скрытых фишек HyperOS и Android",
+        "Реакция на свои старые видео и первые Shorts",
+        "Собираем и проходим обби в Roblox за 10 минут",
+        "Один день из жизни ютубера: от идеи до монтажа"
+      ];
+      const ideaBtn = document.getElementById("idea-gen-btn");
+      const ideaBox = document.getElementById("idea-box");
+      if (ideaBtn && ideaBox) {
+        ideaBtn.addEventListener("click", () => {
+          haptic("light");
+          ideaBox.textContent = "💡 " + ideas[Math.floor(Math.random() * ideas.length)];
+        });
+      }
+
+      // Font size switch
+      const fsWrap = document.getElementById("font-switch");
+      function applyFs(fs) {
+        document.body.classList.remove("fs-sm", "fs-lg");
+        if (fs === "sm") document.body.classList.add("fs-sm");
+        if (fs === "lg") document.body.classList.add("fs-lg");
+        if (fsWrap) fsWrap.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.fs === fs));
+        localStorage.setItem("mhub-v12-fs", fs);
+      }
+      if (fsWrap) {
+        fsWrap.addEventListener("click", e => {
+          const btn = e.target.closest("button");
+          if (btn) { haptic("light"); applyFs(btn.dataset.fs); }
+        });
+      }
+      applyFs(localStorage.getItem("mhub-v12-fs") || "md");
+
+      // TapMonika upgrades (power & autoclicker)
+      let tapPower = parseInt(localStorage.getItem("mhub-v12-power") || "1", 10);
+      let autoLevel = parseInt(localStorage.getItem("mhub-v12-auto") || "0", 10);
+      const powEl = document.getElementById("clicker-power");
+      const upTapBtn = document.getElementById("up-tap-btn");
+      const upAutoBtn = document.getElementById("up-auto-btn");
+      function updUpUI() {
+        const tapCost = tapPower * 50;
+        const autoCost = (autoLevel + 1) * 100;
+        if (powEl) powEl.textContent = `Сила тапа: +${tapPower} • Авто: ${autoLevel}/сек`;
+        if (upTapBtn) upTapBtn.textContent = `⚡ +1 к тапу (${tapCost})`;
+        if (upAutoBtn) upAutoBtn.textContent = `🤖 Автокликер (${autoCost})`;
+      }
+      updUpUI();
+      if (upTapBtn) {
+        upTapBtn.addEventListener("click", () => {
+          let sc = parseInt(localStorage.getItem("mhub-v9-score") || "0", 10);
+          const cost = tapPower * 50;
+          if (sc >= cost) {
+            sc -= cost; tapPower++;
+            localStorage.setItem("mhub-v9-score", String(sc));
+            localStorage.setItem("mhub-v12-power", String(tapPower));
+            const sEl = document.getElementById("clicker-score"); if (sEl) sEl.textContent = sc;
+            haptic("heavy"); updUpUI();
+            if (typeof showToast === "function") showToast("Сила тапа улучшена!");
+          } else { if (typeof showToast === "function") showToast("Не хватает тапов!"); }
+        });
+      }
+      if (upAutoBtn) {
+        upAutoBtn.addEventListener("click", () => {
+          let sc = parseInt(localStorage.getItem("mhub-v9-score") || "0", 10);
+          const cost = (autoLevel + 1) * 100;
+          if (sc >= cost) {
+            sc -= cost; autoLevel++;
+            localStorage.setItem("mhub-v9-score", String(sc));
+            localStorage.setItem("mhub-v12-auto", String(autoLevel));
+            const sEl = document.getElementById("clicker-score"); if (sEl) sEl.textContent = sc;
+            haptic("heavy"); updUpUI();
+            if (typeof showToast === "function") showToast("Автокликер улучшен!");
+          } else { if (typeof showToast === "function") showToast("Не хватает тапов!"); }
+        });
+      }
+      // Bonus tap power & auto-click tick
+      const tapBtnMain = document.getElementById("tap-btn");
+      if (tapBtnMain) {
+        tapBtnMain.addEventListener("click", () => {
+          haptic("light");
+          if (tapPower > 1) {
+            let sc = parseInt(localStorage.getItem("mhub-v9-score") || "0", 10) + (tapPower - 1);
+            let best = parseInt(localStorage.getItem("mhub-v9-best") || "0", 10);
+            if (sc > best) { best = sc; localStorage.setItem("mhub-v9-best", String(best)); }
+            localStorage.setItem("mhub-v9-score", String(sc));
+            const sEl = document.getElementById("clicker-score"); if (sEl) sEl.textContent = sc;
+            const bEl = document.getElementById("clicker-best"); if (bEl) bEl.textContent = `Рекорд: ${best}`;
+          }
+          checkAch();
+        });
+      }
+      setInterval(() => {
+        if (autoLevel > 0) {
+          let sc = parseInt(localStorage.getItem("mhub-v9-score") || "0", 10) + autoLevel;
+          let best = parseInt(localStorage.getItem("mhub-v9-best") || "0", 10);
+          if (sc > best) { best = sc; localStorage.setItem("mhub-v9-best", String(best)); }
+          localStorage.setItem("mhub-v9-score", String(sc));
+          const sEl = document.getElementById("clicker-score"); if (sEl) sEl.textContent = sc;
+          const bEl = document.getElementById("clicker-best"); if (bEl) bEl.textContent = `Рекорд: ${best}`;
+          checkAch();
+        }
+      }, 1000);
+
+      // Achievements
+      function checkAch() {
+        const sc = parseInt(localStorage.getItem("mhub-v9-score") || "0", 10);
+        const views = (typeof viewsMap !== "undefined") ? Object.values(viewsMap).reduce((a, b) => a + b, 0) : 0;
+        const h = new Date().getHours();
+        const aTap = document.getElementById("ach-tap");
+        const aView = document.getElementById("ach-view");
+        const aNight = document.getElementById("ach-night");
+        const aConf = document.getElementById("ach-conf");
+        if (aTap && sc >= 10) aTap.classList.add("unlocked");
+        if (aView && views >= 1) aView.classList.add("unlocked");
+        if (aNight && (h >= 23 || h < 5)) aNight.classList.add("unlocked");
+        if (aConf && localStorage.getItem("mhub-ach-conf") === "1") aConf.classList.add("unlocked");
+      }
+      document.addEventListener("DOMContentLoaded", () => setTimeout(checkAch, 200));
+
+      // Save & restore last active tab
+      document.querySelectorAll("#bottom-nav .nav-btn[data-tab]").forEach(nb => {
+        nb.addEventListener("click", () => {
+          localStorage.setItem("mhub-v12-tab", nb.dataset.tab);
+          haptic("light");
+        });
+      });
+      const lastTab = localStorage.getItem("mhub-v12-tab");
+      if (lastTab && lastTab !== "all") {
+        setTimeout(() => {
+          const btn = document.querySelector(`#bottom-nav .nav-btn[data-tab="${lastTab}"]`);
+          if (btn) btn.click();
+        }, 120);
+      }
+    })();
   </script>
 </body>
 </html>
