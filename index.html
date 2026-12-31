@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#05070e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RockyHub" />
+  <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Rocky%20%26%20TapMonika%20Studio%22,%22short_name%22:%22RockyHub%22,%22display%22:%22standalone%22,%22background_color%22:%22%2305070e%22,%22theme_color%22:%22%2338bdf8%22}" />
+  <title>Лёня | Rocky & TapMonika Studio v7</title>
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: rgba(15, 22, 39, 0.74);
+      --surface-strong: rgba(22, 32, 56, 0.94);
+      --surface-glass: rgba(255, 255, 255, 0.055);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #2dd4bf;
+      --accent-4: #f43f5e;
+      --border: rgba(255, 255, 255, 0.13);
+      --blob-op: 0.45;
+      --nav-bg: rgba(9, 13, 24, 0.92);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #eef2ff;
+      --surface: rgba(255, 255, 255, 0.80);
+      --surface-strong: rgba(255, 255, 255, 0.96);
+      --surface-glass: rgba(15, 23, 42, 0.045);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.11);
+      --blob-op: 0.28;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
+    }
+    [data-accent="purple"] { --accent: #a855f7; --accent-2: #ec4899; --accent-3: #38bdf8; }
+    [data-accent="green"] { --accent: #22c55e; --accent-2: #06b6d4; --accent-3: #a855f7; }
+    [data-accent="red"] { --accent: #f43f5e; --accent-2: #f97316; --accent-3: #eab308; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.45;
+      min-height: 100vh; padding: 14px 14px 104px; overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    body.disco .orb { animation-duration: 1.8s !important; filter: blur(60px); opacity: 0.78; }
+    body.cinema-mode .hero, body.cinema-mode .bottom-nav, body.cinema-mode .footer { opacity: 0.15; pointer-events: none; }
+    .bg-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(82px); opacity: var(--blob-op); animation: drift 16s ease-in-out infinite alternate; }
+    .orb-1 { width: 340px; height: 340px; background: var(--accent); top: -90px; left: -100px; }
+    .orb-2 { width: 300px; height: 300px; background: var(--accent-2); top: 28%; right: -110px; animation-duration: 21s; animation-delay: -4s; }
+    .orb-3 { width: 280px; height: 280px; background: var(--accent-3); bottom: -80px; left: 8%; animation-duration: 18s; animation-delay: -8s; }
+    .bg-grid { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 26px 26px; }
+    [data-theme="light"] .bg-grid { background-image: radial-gradient(rgba(15,23,42,0.09) 1px, transparent 1px); }
+    @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(28px, 34px) scale(1.1); } 100% { transform: translate(-20px, 50px) scale(0.95); } }
+
+    /* Снег для новогоднего режима */
+    #snow-canvas { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; }
+    body.snow-on #snow-canvas { display: block; }
+
+    .app { max-width: 540px; margin: 0 auto; }
+    .hero {
+      position: relative; background: var(--surface); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border); border-radius: 28px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 6px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; background: var(--surface-glass); border: 1px solid var(--border);
+    }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+    .top-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--surface-strong); color: var(--text);
+      padding: 6px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .icon-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+    .icon-btn.on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.25); }
+
+    .accent-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .accent-dots { display: flex; gap: 6px; align-items: center; }
+    .accent-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-right: 2px; }
+    .adot { width: 19px; height: 19px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+    .adot.active { border-color: #fff; transform: scale(1.15); box-shadow: 0 0 0 2px var(--border); }
+
+    .profile-row { display: flex; align-items: center; gap: 13px; margin-bottom: 13px; }
+    .avatar {
+      width: 58px; height: 58px; border-radius: 19px; flex: 0 0 58px; display: grid; place-items: center;
+      font-size: 27px; font-weight: 900; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-4));
+      box-shadow: 0 10px 26px rgba(56,189,248,0.3); border: 2px solid rgba(255,255,255,0.28); cursor: pointer; user-select: none;
+    }
+    h1 {
+      font-size: 20px; font-weight: 800; line-height: 1.15; margin-bottom: 3px;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .sub { font-size: 12px; color: var(--muted); }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 11px; }
+    .stat { background: var(--surface-glass); border: 1px solid var(--border); border-radius: 13px; padding: 7px 4px; text-align: center; }
+    .stat-num { font-size: 15px; font-weight: 900; }
+    .stat-lbl { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; margin-top: 1px; }
+
+    .search-wrap { position: relative; margin-bottom: 9px; }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 13.5px; opacity: 0.7; }
+    .search {
+      width: 100%; padding: 11px 14px 11px 36px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface-strong); color: var(--text); font-size: 13px; outline: none;
+    }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-strong); color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+
+    .tag-row { display: flex; gap: 5px; overflow-x: auto; margin-top: 6px; scrollbar-width: none; }
+    .tag-row::-webkit-scrollbar { display: none; }
+    .tag-chip {
+      flex: 0 0 auto; font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      border: 1px dashed var(--border); background: var(--surface-glass); color: var(--accent); cursor: pointer;
+    }
+    .tag-chip.active { background: var(--accent); color: #05070e; border-style: solid; }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 4px 9px; gap: 8px; }
+    .sec-head h2 { font-size: 16px; font-weight: 800; }
+    .count { font-size: 11px; font-weight: 800; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 2px 9px; border-radius: 999px; }
+
+    /* Виджет Twitch */
+    .twitch-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, rgba(145,70,255,0.22), rgba(56,189,248,0.12));
+      border: 1px solid rgba(145,70,255,0.45); border-radius: 20px; padding: 13px 14px; margin-bottom: 12px;
+    }
+    .twitch-btn {
+      padding: 8px 13px; border-radius: 12px; background: #9146ff; color: #fff; text-decoration: none; font-size: 12px; font-weight: 800;
+    }
+
+    /* Карточки / Компактный режим */
+    .videos-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    body.compact .videos-grid { gap: 7px; }
+    body.compact .thumb-wrap img, body.compact .thumb-wrap video { aspect-ratio: 21 / 7; }
+    .vcard {
+      display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--surface);
+      border: 1px solid var(--border); color: inherit; text-align: left; cursor: pointer; box-shadow: var(--shadow);
+      width: 100%; padding: 0; font: inherit; position: relative;
+    }
+    .thumb-wrap { position: relative; background: linear-gradient(90deg, #0b1220, #162038, #0b1220); background-size: 200% 100%; animation: skel 1.6s infinite linear; }
+    @keyframes skel { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .thumb-wrap img, .thumb-wrap video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .play-badge { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(to top, rgba(5,7,14,0.55), transparent 55%); }
+    .play-circle {
+      width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(15,22,39,0.78); border: 2px solid rgba(255,255,255,0.5); color: #fff; font-size: 18px; padding-left: 3px;
+    }
+    .fav-btn {
+      position: absolute; top: 9px; right: 9px; z-index: 5; width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3); background: rgba(5,7,14,0.65); color: #fff;
+      font-size: 15px; display: grid; place-items: center; cursor: pointer;
+    }
+    .fav-btn.active { background: rgba(244,63,94,0.92); border-color: #fda4af; }
+    .vbody { padding: 10px 13px 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .vmeta { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; font-size: 10.5px; color: var(--muted); font-weight: 700; flex-wrap: wrap; }
+    .vtag { color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .vtitle { font-size: 13.5px; font-weight: 700; line-height: 1.3; color: var(--text); }
+    .del-btn {
+      flex: 0 0 auto; border: 1px solid rgba(244,63,94,0.4); background: rgba(244,63,94,0.16); color: #fb7185;
+      border-radius: 10px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    .shorts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .scard {
+      position: relative; display: block; overflow: hidden; border-radius: 17px; background: var(--surface);
+      border: 1px solid var(--border); box-shadow: var(--shadow); cursor: pointer; padding: 0; width: 100%; text-align: left;
+    }
+    .scard img, .scard video { width: 100%; aspect-ratio: 9 / 12; object-fit: cover; display: block; background: #0b1220; }
+    .scard-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 8px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.28), transparent 35%, rgba(5,7,14,0.88) 100%);
+    }
+    .short-pill { align-self: flex-start; font-size: 9px; font-weight: 900; text-transform: uppercase; color: #fff; background: rgba(244,63,94,0.9); padding: 2px 7px; border-radius: 999px; }
+    .splay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(15,22,39,0.68); border: 1.5px solid rgba(255,255,255,0.5); color: #fff; font-size: 13px; padding-left: 2px; }
+    .stitle { font-size: 11.5px; font-weight: 700; color: #fff; line-height: 1.2; }
+    .sviews { font-size: 10px; color: rgba(255,255,255,0.78); margin-top: 2px; }
+
+    /* Недавние */
+    .recent-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; margin-bottom: 10px; }
+    .recent-strip::-webkit-scrollbar { display: none; }
+    .rec-item {
+      flex: 0 0 135px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 8px 10px; cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Панели в разделе Студия (Статистика, Чек-лист, Заметки, Аудио, FAQ) */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .panel h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .bar-row { margin-bottom: 8px; }
+    .bar-lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+    .bar-bg { height: 8px; background: var(--surface-glass); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; }
+
+    .todo-item { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .todo-item:last-child { border-bottom: none; }
+    .todo-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); }
+    .todo-item.done span { text-decoration: line-through; color: var(--muted); }
+    .inline-form { display: flex; gap: 7px; margin-bottom: 10px; }
+    .inline-form input {
+      flex: 1; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-strong); color: var(--text); font-size: 13px; outline: none;
+    }
+    .inline-form button {
+      padding: 0 13px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 800; font-size: 12.5px; cursor: pointer;
+    }
+    textarea.notes-area {
+      width: 100%; min-height: 92px; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--surface-strong); color: var(--text); font-size: 13px; font-family: inherit; resize: vertical; outline: none;
+    }
+
+    details.faq-item { border-bottom: 1px solid var(--border); padding: 9px 0; }
+    details.faq-item:last-child { border-bottom: none; }
+    details.faq-item summary { font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text); }
+    details.faq-item p { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
+
+    .audio-row { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .audio-row:last-child { border-bottom: none; }
+    .audio-row audio { width: 100%; height: 34px; }
+
+    .danger-btn {
+      width: 100%; padding: 11px; border-radius: 13px; border: 1px solid rgba(244,63,94,0.5);
+      background: rgba(244,63,94,0.16); color: #fb7185; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Модалки */
+    .modal {
+      position: fixed; inset: 0; z-index: 210; background: rgba(5, 7, 14, 0.92);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 14px;
+    }
+    .modal-box {
+      width: 100%; max-width: 520px; background: var(--surface-strong); border: 1px solid var(--border);
+      border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.65); max-height: 92vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    .modal-title { font-size: 14.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .modal-close { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-glass); color: var(--text); font-size: 18px; font-weight: 700; cursor: pointer; }
+    .modal-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mode-btn { padding: 9px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-glass); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .mode-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .field input, .field select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 13.5px; outline: none; }
+    .hint { font-size: 11px; color: var(--muted); background: var(--surface-glass); padding: 7px 10px; border-radius: 10px; border: 1px dashed var(--border); }
+    .submit-btn { width: 100%; padding: 12px; border-radius: 13px; border: none; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+
+    .player-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .player-frame-wrap.short-mode { aspect-ratio: 9 / 14; max-height: 55vh; }
+    .player-frame-wrap iframe, .player-frame-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .player-controls-extra { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 12px; background: var(--surface-glass); border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .player-foot { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 9px 11px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .p-btn {
+      border: 1px solid var(--border); background: var(--surface-glass); color: var(--text);
+      padding: 6px 9px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .p-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+    .p-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.2); }
+
+    .qr-img { width: 200px; height: 200px; margin: 10px auto; border-radius: 16px; background: #fff; padding: 10px; display: block; }
+
+    .cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .cat-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .cat-head h3 { font-size: 15.5px; font-weight: 800; }
+    .mini { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); padding: 3px 9px; border-radius: 999px; }
+    .cat-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .links { display: flex; flex-direction: column; gap: 7px; }
+    .lrow { display: flex; gap: 7px; align-items: center; }
+    .lrow a { flex: 1; display: flex; align-items: center; gap: 9px; padding: 10px 11px; border-radius: 13px; background: var(--surface-strong); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 600; }
+    .l-icon { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; flex: 0 0 26px; background: var(--surface-glass); border: 1px solid var(--border); }
+    .l-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .copy { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-strong); color: var(--muted); font-size: 14px; cursor: pointer; display: grid; place-items: center; }
+
+    .post-card { background: var(--surface); border: 1px solid var(--border); border-radius: 17px; padding: 12px 13px; margin-bottom: 9px; box-shadow: var(--shadow); }
+    .post-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 11px; color: var(--muted); }
+    .post-text { font-size: 13px; color: var(--text); white-space: pre-wrap; }
+
+    .hidden { display: none !important; }
+    .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 10px; background: var(--surface); border-radius: 18px; border: 1px dashed var(--border); }
+    .bottom-nav {
+      position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); width: calc(100% - 20px); max-width: 480px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; padding: 6px; border-radius: 22px;
+      background: var(--nav-bg); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--border); z-index: 50;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted); padding: 7px 2px; border-radius: 15px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn .ni { font-size: 16px; line-height: 1.1; }
+    .nav-btn.active { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-20px);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 12.5px; font-weight: 800;
+      padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 260;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <div class="bg-scene" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="status-pill"><span class="pulse-dot"></span> Hub v7 • Full</span>
+        <div class="top-actions">
+          <button id="random-btn" class="icon-btn" type="button" title="Случайное видео">🎲</button>
+          <button id="snow-btn" class="icon-btn" type="button" title="Снег">❄️</button>
+          <button id="sfx-btn" class="icon-btn" type="button" title="Звуки кликов">🔊</button>
+          <button id="compact-btn" class="icon-btn" type="button" title="Компактный вид">▦</button>
+          <button id="theme-btn" class="icon-btn" type="button" title="Тема">🌙</button>
+        </div>
+      </div>
+
+      <div class="accent-row">
+        <div class="accent-dots" aria-label="Цвет акцента">
+          <span class="accent-lbl">Цвет:</span>
+          <button class="adot active" data-acc="blue" style="background:#38bdf8;" title="Синий"></button>
+          <button class="adot" data-acc="purple" style="background:#a855f7;" title="Фиолетовый"></button>
+          <button class="adot" data-acc="green" style="background:#22c55e;" title="Зелёный"></button>
+          <button class="adot" data-acc="red" style="background:#f43f5e;" title="Красный"></button>
+        </div>
+        <button id="open-upload-top" class="icon-btn primary" type="button">➕ Видео</button>
+      </div>
+
+      <div class="profile-row">
+        <div class="avatar" id="avatar-egg" title="Нажми 5 раз...">Л</div>
+        <div>
+          <h1 id="title"></h1>
+          <p class="sub" id="tagline"></p>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num" id="stat-videos">38</div><div class="stat-lbl">Видео</div></div>
+        <div class="stat"><div class="stat-num" id="stat-favs">0</div><div class="stat-lbl">Избранное</div></div>
+        <div class="stat"><div class="stat-num" id="stat-custom">0</div><div class="stat-lbl">Мои</div></div>
+        <div class="stat"><div class="stat-num" id="stat-views">0</div><div class="stat-lbl">Просмотры</div></div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="search" class="search" type="search" placeholder="Поиск или /random, /shorts, /upload, /fav..." />
+      </div>
+
+      <div class="chips" id="chips">
+        <button class="chip active" data-f="all" type="button">Все</button>
+        <button class="chip" data-f="fav" type="button">❤️ Избранное</button>
+        <button class="chip" data-f="mine" type="button">📁 Мои</button>
+        <button class="chip" data-f="tech" type="button">📱 Tech</button>
+        <button class="chip" data-f="gaming" type="button">🎮 Игры</button>
+        <button class="chip" data-f="social" type="button">🌐 Соцсети</button>
+      </div>
+      <div class="tag-row" id="tag-row">
+        <button class="tag-chip" data-t="iPhone" type="button">#iPhone</button>
+        <button class="tag-chip" data-t="Redmi" type="button">#Redmi</button>
+        <button class="tag-chip" data-t="PS5" type="button">#PS5</button>
+        <button class="tag-chip" data-t="Обзор" type="button">#Обзор</button>
+        <button class="tag-chip" data-t="Shorts" type="button">#Shorts</button>
+      </div>
+    </header>
+
+    <!-- Недавние видео -->
+    <div id="recent-box" class="hidden">
+      <div class="sec-head"><h2>🕒 Недавние</h2></div>
+      <div class="recent-strip" id="recent-strip"></div>
+    </div>
+
+    <!-- Вкладка: Студия (Статистика, Чек-лист, Заметки, Аудио, Новости, FAQ, Сброс) -->
+    <section id="sec-studio" class="hidden">
+      <div class="panel">
+        <h3>📊 Мини-статистика</h3>
+        <div id="stats-bars"></div>
+      </div>
+
+      <div class="panel">
+        <h3>✅ Чек-лист «Что снять / Выложить»</h3>
+        <form id="todo-form" class="inline-form">
+          <input id="todo-input" type="text" placeholder="Новая задача (напр. Снять Shorts)..." required />
+          <button type="submit">+</button>
+        </form>
+        <div id="todo-list"></div>
+      </div>
+
+      <div class="panel">
+        <h3>📝 Заметки и идеи для видео</h3>
+        <textarea id="notes-area" class="notes-area" placeholder="Записывай сюда идеи, сценарии, таймкоды... Всё сохраняется автоматически."></textarea>
+      </div>
+
+      <div class="panel">
+        <h3>🎙 Аудио-заметки / Треки</h3>
+        <div class="field" style="margin-bottom:8px;">
+          <input id="audio-file-input" type="file" accept="audio/*" />
+        </div>
+        <div id="audio-list"></div>
+      </div>
+
+      <div class="panel">
+        <h3>📰 Новости и посты <span class="count" id="ncount">0</span></h3>
+        <form id="post-form" class="inline-form">
+          <input id="post-input" type="text" placeholder="Написать анонс..." maxlength="240" required />
+          <button type="submit">Опубл.</button>
+        </form>
+        <div id="posts-list"></div>
+      </div>
+
+      <div class="panel">
+        <h3>❓ Частые вопросы (FAQ)</h3>
+        <div id="faq-list"></div>
+      </div>
+
+      <div class="panel">
+        <h3>⚙️ Управление данными</h3>
+        <button id="reset-all-btn" class="danger-btn" type="button">🗑 Сбросить все настройки, заметки и кэш</button>
+      </div>
+    </section>
+
+    <section id="sec-videos">
+      <div class="sec-head"><h2>🎬 Полные видео</h2><span class="count" id="vcount">0</span></div>
+      <div class="videos-grid" id="videos"></div>
+    </section>
+
+    <section id="sec-shorts">
+      <div class="sec-head"><h2>⚡ Shorts</h2><span class="count" id="scount">0</span></div>
+      <div class="shorts-grid" id="shorts"></div>
+    </section>
+
+    <section id="sec-links">
+      <div class="twitch-card">
+        <div>
+          <div style="font-size:13.5px;font-weight:800;">🟣 Twitch — tapmonika_live</div>
+          <div style="font-size:11.5px;color:var(--muted);">Стримы по играм и общение в чате</div>
+        </div>
+        <a class="twitch-btn" href="https://twitch.tv/tapmonika_live" target="_blank" rel="noopener noreferrer">Открыть</a>
+      </div>
+      <div class="sec-head"><h2>🔗 Каналы и соцсети</h2><span class="count" id="lcount">0</span></div>
+      <div id="cats"></div>
+    </section>
+
+    <div id="empty-state" class="empty hidden">По этому запросу ничего не найдено.</div>
+    <div class="footer">Rocky &amp; TapMonika Studio • Mobile v7 (Full) • 2026</div>
+  </div>
+
+  <!-- Модалка загрузки видео -->
+  <div id="upload-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Добавить видео">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">➕ Выложить видео на сайт</div>
+        <button id="upload-close" class="modal-close" type="button">×</button>
+      </div>
+      <form id="upload-form" class="modal-body">
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" data-mode="file">📁 Файл с телефона</button>
+          <button type="button" class="mode-btn" data-mode="yt">▶️ Ссылка YouTube</button>
+        </div>
+        <div class="field">
+          <label for="vid-title-input">Название видео</label>
+          <input id="vid-title-input" type="text" placeholder="Например: Мой новый обзор" required />
+        </div>
+        <div class="field" id="field-file">
+          <label for="vid-file-input">Выбери видео (.mp4, .mov, .webm)</label>
+          <input id="vid-file-input" type="file" accept="video/*" />
+          <div class="hint">Сохраняется прямо в браузере (IndexedDB) и играет без интернета.</div>
+        </div>
+        <div class="field hidden" id="field-yt">
+          <label for="vid-url-input">Ссылка на YouTube или Shorts (формат определяется сам)</label>
+          <input id="vid-url-input" type="url" placeholder="https://youtu.be/... или https://youtube.com/shorts/..." />
+        </div>
+        <div class="field">
+          <label for="vid-type-input">Формат</label>
+          <select id="vid-type-input">
+            <option value="Видео">Обычное видео (16:9)</option>
+            <option value="Shorts">Shorts (вертикальное)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vid-cat-input">Категория</label>
+          <select id="vid-cat-input">
+            <option value="tech">Tech &amp; Android</option>
+            <option value="gaming">Игры &amp; Стримы</option>
+            <option value="social">Соцсети</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">Опубликовать на сайте</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модалка QR-кода -->
+  <div id="qr-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="QR-код">
+    <div class="modal-box" style="max-width:340px;">
+      <div class="modal-head">
+        <div class="modal-title" id="qr-title">QR-код ссылки</div>
+        <button id="qr-close" class="modal-close" type="button">×</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <img id="qr-img" class="qr-img" alt="QR" src="" />
+        <div id="qr-url-text" style="font-size:11px;color:var(--muted);word-break:break-all;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Встроенный видеоплеер -->
+  <div id="player-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Видеоплеер">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div id="player-title" class="modal-title">Видео</div>
+        <button id="cinema-btn" class="p-btn" type="button" title="Режим Кинозал">🎥</button>
+        <button id="player-close" class="modal-close" type="button">×</button>
+      </div>
+      <div id="player-frame-wrap" class="player-frame-wrap">
+        <iframe id="player-iframe" class="hidden" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <video id="player-local-video" class="hidden" controls playsinline></video>
+      </div>
+      <div class="player-controls-extra" id="local-controls">
+        <div style="display:flex;gap:4px;align-items:center;">
+          <span style="font-size:10.5px;color:var(--muted);font-weight:700;">Скорость:</span>
+          <button type="button" class="p-btn speed-btn" data-spd="0.5">0.5x</button>
+          <button type="button" class="p-btn speed-btn active" data-spd="1">1x</button>
+          <button type="button" class="p-btn speed-btn" data-spd="1.5">1.5x</button>
+          <button type="button" class="p-btn speed-btn" data-spd="2">2x</button>
+        </div>
+        <div style="display:flex;gap:4px;align-items:center;">
+          <span style="font-size:10.5px;color:var(--muted);font-weight:700;">Сон:</span>
+          <select id="sleep-select" class="p-btn" style="background:var(--bg);">
+            <option value="0">Выкл</option>
+            <option value="15">15 мин</option>
+            <option value="30">30 мин</option>
+            <option value="60">60 мин</option>
+          </select>
+        </div>
+      </div>
+      <div class="player-foot">
+        <button id="prev-vid" class="p-btn" type="button">◀</button>
+        <button id="qr-vid-btn" class="p-btn" type="button">QR</button>
+        <button id="share-vid" class="p-btn" type="button">📤</button>
+        <a id="player-yt-link" class="p-btn" href="#" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <button id="next-vid" class="p-btn primary" type="button">След. ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Разделы">
+    <button class="nav-btn active" data-tab="all" type="button"><span class="ni">🏠</span><span>Всё</span></button>
+    <button class="nav-btn" data-tab="videos" type="button"><span class="ni">🎬</span><span>Видео</span></button>
+    <button class="nav-btn" data-tab="studio" type="button"><span class="ni">🧰</span><span>Студия</span></button>
+    <button class="nav-btn" data-tab="links" type="button"><span class="ni">🔗</span><span>Ссылки</span></button>
+    <button class="nav-btn" id="nav-upload" type="button"><span class="ni">➕</span><span>Выложить</span></button>
+  </nav>
+
+  <div id="toast" class="toast">Готово!</div>
+
+  <script>
+    const baseData = {
+  "siteTitle": "Лёня | Rocky & TapMonika Studio",
+  "tagline": "Единый хаб каналов, обзоров техники, игровых проектов, соцсетей и всех видео",
+  "categories": [
+    {
+      "id": "tech",
+      "title": "Tech & Android",
+      "badge": "Технологии",
+      "description": "Обзоры смартфонов, OneUI, Android и распаковки",
+      "links": [
+        {
+          "label": "роки | Лёня (@rockylenya)",
+          "url": "https://youtube.com/@rockylenya?si=QUhJI8ejYCNylUnr"
+        },
+        {
+          "label": "Lenya OneUI (@lenyaoneui)",
+          "url": "https://youtube.com/@lenyaoneui?si=01rypfQkTUHol71I"
+        },
+        {
+          "label": "Lenya Android (@lenyaandroid)",
+          "url": "https://youtube.com/@lenyaandroid?si=yOQwKm-vsQY4gaF5"
+        },
+        {
+          "label": "Lenya Tech (@lenyatech)",
+          "url": "https://youtube.com/@lenyatech?si=rGVB5YuJszQabSO1"
+        },
+        {
+          "label": "Android Unbox (@lenyaandroidunbox)",
+          "url": "https://youtube.com/@lenyaandroidunbox?si=UYn48nnCruRVZyda"
+        }
+      ]
+    },
+    {
+      "id": "gaming",
+      "title": "Игры & Стримы",
+      "badge": "Гейминг",
+      "description": "Minecraft, Roblox, PS5 и TapMonika Live",
+      "links": [
+        {
+          "label": "Lenya Minecraft (@lenyaminecraft-h9w)",
+          "url": "https://youtube.com/@lenyaminecraft-h9w?si=wEscO78PNA9T0d9v"
+        },
+        {
+          "label": "Lenya Roblox (@lenya_ro)",
+          "url": "https://youtube.com/@lenya_ro?si=2egTpu6gc34vY5tE"
+        },
+        {
+          "label": "TapMonika Official (@tapmonika_official)",
+          "url": "https://youtube.com/@tapmonika_official?si=rhC0bxusDp_24g7V"
+        },
+        {
+          "label": "Twitch — tapmonika_live",
+          "url": "https://twitch.tv/tapmonika_live"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "title": "Соцсети и проекты",
+      "badge": "Сообщество",
+      "description": "Telegram-каналы, TikTok, Discord и GitHub",
+      "links": [
+        {
+          "label": "School 17 (YouTube)",
+          "url": "https://youtube.com/@school_seventeen?si=6VtUKmnJg_LqKLSs"
+        },
+        {
+          "label": "Telegram — Приватный канал",
+          "url": "https://t.me/t613qzQXZRY0MTRI"
+        },
+        {
+          "label": "Telegram — Lenya_2014",
+          "url": "https://t.me/Lenya_2014"
+        },
+        {
+          "label": "Telegram — Lenya_day",
+          "url": "https://t.me/Lenya_day"
+        },
+        {
+          "label": "Telegram — schoolno17",
+          "url": "https://t.me/schoolno17"
+        },
+        {
+          "label": "Telegram — Lenya_school_17",
+          "url": "https://t.me/Lenya_school_17"
+        },
+        {
+          "label": "TikTok — @topa_leka",
+          "url": "https://tiktok.com/@topa_leka"
+        },
+        {
+          "label": "TikTok — @lenya_school17",
+          "url": "https://tiktok.com/@lenya_school17"
+        },
+        {
+          "label": "Discord Server",
+          "url": "https://discord.gg/sAYWrFsh4"
+        },
+        {
+          "label": "GitHub — monika-clicker",
+          "url": "https://github.com/ritkanumber1-sketch/monika-clicker"
+        }
+      ]
+    }
+  ],
+  "featuredVideos": [
+    {
+      "id": "eeIjtjFVWK0",
+      "title": "iPhone 11 — распаковка и обзор",
+      "tag": "Видео",
+      "category": "tech",
+      "tags": [
+        "iPhone",
+        "Обзор"
+      ],
+      "url": "https://youtu.be/eeIjtjFVWK0?si=DS1ZlpvSuzYweHi_"
+    },
+    {
+      "id": "6InBdkRmkb8",
+      "title": "Redmi Core (бывшая 18-я модель)",
+      "tag": "Видео",
+      "category": "tech",
+      "tags": [
+        "Redmi",
+        "Обзор"
+      ],
+      "url": "https://youtu.be/6InBdkRmkb8?si=zJELq6E2Mbbl5ag4"
+    },
+    {
+      "id": "kl95K2X7t9k",
+      "title": "Redmi 18, 18C или 18 Lite: обзор камер",
+      "tag": "Видео",
+      "category": "tech",
+      "tags": [
+        "Redmi",
+        "Обзор"
+      ],
+      "url": "https://youtu.be/kl95K2X7t9k?si=FDEkeBV0FGA4NfCo"
+    },
+    {
+      "id": "tmUwDRm3ApA",
+      "title": "Astro Bot для PS5 Slim — полный обзор",
+      "tag": "Видео",
+      "category": "gaming",
+      "tags": [
+        "PS5",
+        "Обзор"
+      ],
+      "url": "https://youtu.be/tmUwDRm3ApA?si=kMYG89nXwMKCSqw8"
+    },
+    {
+      "id": "pdoTLqNp6OA",
+      "title": "Чехол Redmi 12C, iPhone 11 и телефон",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Redmi",
+        "iPhone",
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/pdoTLqNp6OA?si=EusbYv27dJ062ji5"
+    },
+    {
+      "id": "vxTOYYEGJgw",
+      "title": "Shorts #2",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/vxTOYYEGJgw?si=r1ZpM0-XoVDc58Zr"
+    },
+    {
+      "id": "sRHjHllJmMs",
+      "title": "Shorts #3",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/sRHjHllJmMs?si=GPubGWXr0-nSM5nc"
+    },
+    {
+      "id": "BHlPpb5iQ30",
+      "title": "Shorts #4",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/BHlPpb5iQ30?si=FfkNuJdlKTc1spk_"
+    },
+    {
+      "id": "cY_4YOh1gpM",
+      "title": "Shorts #5",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/cY_4YOh1gpM?si=jvGKyx_8wYRLKqxQ"
+    },
+    {
+      "id": "mcJ8dHTQXc0",
+      "title": "Shorts #6",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/mcJ8dHTQXc0?si=EIFPoJEPhsnnUWXc"
+    },
+    {
+      "id": "f6X7t6wU0XM",
+      "title": "Shorts #7",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/f6X7t6wU0XM?si=FaqN5NYNXW1ihVAl"
+    },
+    {
+      "id": "UkP-M2_QTT4",
+      "title": "Shorts #8",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/UkP-M2_QTT4?si=fM3mlgVofpeXPN6s"
+    },
+    {
+      "id": "-zpHXNiVQyc",
+      "title": "Shorts #9",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/-zpHXNiVQyc?si=zcpssHOT-6aJRm-a"
+    },
+    {
+      "id": "2hZp7dXcn4E",
+      "title": "Shorts #10",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/2hZp7dXcn4E?si=fXvazmDC5THDfRjV"
+    },
+    {
+      "id": "GZDgbSur-aw",
+      "title": "Shorts #11",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/GZDgbSur-aw?si=mqo8bFQFos9teBro"
+    },
+    {
+      "id": "C94_k9FOFoo",
+      "title": "Shorts #12",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/C94_k9FOFoo?si=_DSXkFoUR4RXIOg2"
+    },
+    {
+      "id": "7gKC4yMBwCw",
+      "title": "Shorts #13",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/7gKC4yMBwCw?si=nAj7fWY9vIZNB_zA"
+    },
+    {
+      "id": "tX5UPxrcGRc",
+      "title": "Shorts #14",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/tX5UPxrcGRc?si=zFGe9kNm_EgMAfTX"
+    },
+    {
+      "id": "enBsYk3EfcY",
+      "title": "Shorts #15",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/enBsYk3EfcY?si=ZA1nam4MpJx1AJ9K"
+    },
+    {
+      "id": "_5_8GOCSeNs",
+      "title": "Shorts #16",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/_5_8GOCSeNs?si=uxpYc7-b9JpTV_gl"
+    },
+    {
+      "id": "FhZXqUbgDXw",
+      "title": "Shorts #17",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/FhZXqUbgDXw?si=vH7obsc4YadwOci_"
+    },
+    {
+      "id": "MoBzcfhyKm0",
+      "title": "Shorts #18",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/MoBzcfhyKm0?si=2V5xRKzlalNLmWzh"
+    },
+    {
+      "id": "a6L7PhQK75o",
+      "title": "Shorts #19",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/a6L7PhQK75o?si=wn3KFGewu7SWPWrP"
+    },
+    {
+      "id": "eTmogd_jraM",
+      "title": "Shorts #20",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/eTmogd_jraM?si=XCYs4zc8HASkaz8Q"
+    },
+    {
+      "id": "4iW417dbZ0U",
+      "title": "Shorts #21",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/4iW417dbZ0U?si=jONsFdJXSgGF5Dmh"
+    },
+    {
+      "id": "FHeKeAghd0U",
+      "title": "Shorts #22",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/FHeKeAghd0U?si=Ix0WEZhzCFQISvRZ"
+    },
+    {
+      "id": "s1z-bdambbw",
+      "title": "Shorts #23",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/s1z-bdambbw?si=QPi9sVob6K0c80c2"
+    },
+    {
+      "id": "Ojdm2hw_lSU",
+      "title": "Shorts #24",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/Ojdm2hw_lSU?si=81Znzmo_cybsHQYx"
+    },
+    {
+      "id": "tCQtC7VLwcs",
+      "title": "Shorts #25",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/tCQtC7VLwcs?si=zuOA4qJDfqlaaWoj"
+    },
+    {
+      "id": "3jW-W_8_1hk",
+      "title": "Shorts #26",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/3jW-W_8_1hk?si=0qvBHobMle-ieqC3"
+    },
+    {
+      "id": "5_Z6jEzOFP0",
+      "title": "Shorts #27",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/5_Z6jEzOFP0?si=bzPHcdB64UaSW4V3"
+    },
+    {
+      "id": "0-RIgysWhmo",
+      "title": "Shorts #28",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/0-RIgysWhmo?si=Gbb8J-Voh3Pfyx98"
+    },
+    {
+      "id": "75bM2PtFteo",
+      "title": "Shorts #29",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/75bM2PtFteo?si=jBr28YVMP9fdK-wV"
+    },
+    {
+      "id": "2mUW0xxw5dI",
+      "title": "Shorts #30",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/2mUW0xxw5dI?si=_ui-Bm3OC2cePoAD"
+    },
+    {
+      "id": "9cpX1vBoniY",
+      "title": "Shorts #31",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/9cpX1vBoniY?si=kqsyOZU2GOTX1Lcd"
+    },
+    {
+      "id": "0SVV48tcfko",
+      "title": "Shorts #32",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/0SVV48tcfko?si=4O08Q7QNlOsbgeFO"
+    },
+    {
+      "id": "kKq9B8ACRPM",
+      "title": "Shorts #33",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/kKq9B8ACRPM?si=qSg5ASP-tD75ryMA"
+    },
+    {
+      "id": "aJj_Fsxwf2s",
+      "title": "Shorts #34",
+      "tag": "Shorts",
+      "category": "tech",
+      "tags": [
+        "Shorts"
+      ],
+      "url": "https://youtube.com/shorts/aJj_Fsxwf2s?si=vx4WPrQjv2g3_f2i"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "На чём ты снимаешь видео?",
+      "a": "На смартфоны (Xiaomi Redmi 15C, Samsung Galaxy Z Fold 3), экшен-камеру и компактный Sony Cyber-shot DSC-HX50."
+    },
+    {
+      "q": "Как смотреть видео прямо на сайте?",
+      "a": "Если сайт открыт по https:// (например, на GitHub Pages), YouTube играет прямо внутри плеера. Загруженные локальные файлы (.mp4) работают всегда — даже без интернета!"
+    },
+    {
+      "q": "Где мои загруженные ролики и заметки?",
+      "a": "Они сохраняются прямо в памяти твоего браузера (IndexedDB и localStorage) и не пропадают после перезагрузки страницы."
+    },
+    {
+      "q": "Как попасть в ролик или предложить идею?",
+      "a": "Пиши в Telegram-каналы или заходи на Discord-сервер — все ссылки есть во вкладке «Ссылки»."
+    }
+  ]
+};
+    let userVideos = [];
+    let audioNotes = [];
+    let favIds = new Set();
+    let viewsMap = {};
+    let recentIds = [];
+    let posts = [];
+    let todos = [];
+    let filter = "all";
+    let activeTag = "";
+    let tab = "all";
+    let query = "";
+    let uploadMode = "file";
+    let currentList = [];
+    let currentIdx = -1;
+    let activeVideoObj = null;
+    let activeBlobUrl = null;
+    let sleepTimer = null;
+    let eggClicks = 0;
+    let sfxEnabled = false;
+
+    // Звук клика (Web Audio API)
+    let audioCtx = null;
+    function playClick() {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(520, audioCtx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.05);
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.06);
+      } catch(e) {}
+    }
+
+    // Снег
+    const snowCanvas = document.getElementById("snow-canvas");
+    const sCtx = snowCanvas.getContext("2d");
+    let flakes = [];
+    let snowRaf = null;
+    function resizeSnow() { snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight; }
+    function startSnow() {
+      resizeSnow();
+      flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.5 + 1, d: Math.random() * 1.2 + 0.5
+      }));
+      function draw() {
+        sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        sCtx.fillStyle = "rgba(255,255,255,0.82)";
+        sCtx.beginPath();
+        flakes.forEach(f => {
+          sCtx.moveTo(f.x, f.y); sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d; f.x += Math.sin(f.y * 0.02) * 0.5;
+          if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+        });
+        sCtx.fill();
+        if (document.body.classList.contains("snow-on")) snowRaf = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+    window.addEventListener("resize", resizeSnow);
+
+    // IndexedDB
+    let db = null;
+    function initDB() {
+      return new Promise(resolve => {
+        if (!window.indexedDB) return resolve(null);
+        const req = indexedDB.open("RockyHubVideosDB", 1);
+        req.onupgradeneeded = e => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains("videos")) d.createObjectStore("videos", { keyPath: "id" });
+        };
+        req.onsuccess = e => { db = e.target.result; resolve(db); };
+        req.onerror = () => resolve(null);
+      });
+    }
+    function saveVideoToDB(item) {
+      return new Promise((resolve, reject) => {
+        if (!db) return reject(new Error("IndexedDB недоступен"));
+        const tx = db.transaction("videos", "readwrite");
+        tx.objectStore("videos").put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    function loadVideosFromDB() {
+      return new Promise(resolve => {
+        if (!db) return resolve([]);
+        const tx = db.transaction("videos", "readonly");
+        const req = tx.objectStore("videos").getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+    }
+    function deleteVideoFromDB(id) {
+      return new Promise(resolve => {
+        if (!db) return resolve();
+        const tx = db.transaction("videos", "readwrite");
+        tx.objectStore("videos").delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+
+    function loadState() {
+      try {
+        favIds = new Set(JSON.parse(localStorage.getItem("mhub-v7-favs") || "[]"));
+        viewsMap = JSON.parse(localStorage.getItem("mhub-v7-views") || "{}");
+        recentIds = JSON.parse(localStorage.getItem("mhub-v7-recent") || "[]");
+        posts = JSON.parse(localStorage.getItem("mhub-v7-posts") || "[]");
+        todos = JSON.parse(localStorage.getItem("mhub-v7-todos") || "[]");
+        sfxEnabled = localStorage.getItem("mhub-v7-sfx") === "1";
+        document.getElementById("notes-area").value = localStorage.getItem("mhub-v7-notes") || "";
+        if (!posts.length) posts = [{ id: 1, date: "31 дек 2026", text: "Добро пожаловать в полную версию хаба v7! Все фишки уже внутри." }];
+        if (!todos.length) todos = [
+          { id: 1, text: "Снять новый Shorts", done: false },
+          { id: 2, text: "Смонтировать обзор", done: false },
+          { id: 3, text: "Выложить на YouTube", done: false }
+        ];
+      } catch(e) {}
+    }
+    function saveKey(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+
+    function extractYtId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    const toast = document.getElementById("toast");
+    let tTimer;
+    function showToast(m) {
+      toast.textContent = m; toast.classList.add("show");
+      clearTimeout(tTimer); tTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function setTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("theme-btn").textContent = t === "light" ? "☀️" : "🌙";
+      try { localStorage.setItem("mhub-v7-theme", t); } catch(e) {}
+    }
+    function setAccent(a) {
+      document.documentElement.setAttribute("data-accent", a);
+      document.querySelectorAll(".adot").forEach(d => d.classList.toggle("active", d.dataset.acc === a));
+      try { localStorage.setItem("mhub-v7-accent", a); } catch(e) {}
+    }
+
+    const pModal = document.getElementById("player-modal");
+    const iframe = document.getElementById("player-iframe");
+    const localVid = document.getElementById("player-local-video");
+    const frameWrap = document.getElementById("player-frame-wrap");
+    const pTitle = document.getElementById("player-title");
+    const pYt = document.getElementById("player-yt-link");
+
+    function openPlayer(v, list) {
+      playClick();
+      activeVideoObj = v;
+      currentList = list;
+      currentIdx = list.findIndex(x => x.id === v.id);
+      viewsMap[v.id] = (viewsMap[v.id] || 0) + 1;
+      saveKey("mhub-v7-views", viewsMap);
+      recentIds = [v.id, ...recentIds.filter(x => x !== v.id)].slice(0, 8);
+      saveKey("mhub-v7-recent", recentIds);
+
+      pTitle.textContent = v.title;
+      frameWrap.classList.toggle("short-mode", v.tag === "Shorts");
+      if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
+
+      if (v.isLocal && v.blob) {
+        iframe.classList.add("hidden"); iframe.src = "";
+        localVid.classList.remove("hidden");
+        activeBlobUrl = URL.createObjectURL(v.blob);
+        localVid.src = activeBlobUrl;
+        localVid.playbackRate = 1;
+        localVid.play().catch(() => {});
+        pYt.classList.add("hidden");
+        document.getElementById("local-controls").classList.remove("hidden");
+      } else {
+        localVid.pause(); localVid.classList.add("hidden"); localVid.src = "";
+        iframe.classList.remove("hidden");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${v.ytId || v.id}?autoplay=1&rel=0&playsinline=1`;
+        pYt.href = v.url;
+        pYt.classList.remove("hidden");
+        document.getElementById("local-controls").classList.add("hidden");
+      }
+      pModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      render();
+    }
+    function closePlayer() {
+      pModal.classList.add("hidden");
+      document.body.classList.remove("cinema-mode");
+      iframe.src = "";
+      localVid.pause(); localVid.src = "";
+      if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
+      document.body.style.overflow = "";
+    }
+    function stepVideo(dir) {
+      if (!currentList.length) return;
+      currentIdx = (currentIdx + dir + currentList.length) % currentList.length;
+      openPlayer(currentList[currentIdx], currentList);
+    }
+
+    function openQR(title, url) {
+      document.getElementById("qr-title").textContent = title;
+      document.getElementById("qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}`;
+      document.getElementById("qr-url-text").textContent = url;
+      document.getElementById("qr-modal").classList.remove("hidden");
+    }
+
+    function getIcon(url) {
+      if (url.includes("youtube.com") || url.includes("youtu.be")) return "▶️";
+      if (url.includes("t.me")) return "✈️";
+      if (url.includes("tiktok.com")) return "🎵";
+      if (url.includes("twitch.tv")) return "🟣";
+      if (url.includes("discord.gg")) return "💬";
+      if (url.includes("github.com")) return "💻";
+      return "🔗";
+    }
+
+    function getAllVideos() { return [...userVideos, ...baseData.featuredVideos]; }
+
+    function toggleFav(id, e) {
+      e.stopPropagation();
+      playClick();
+      if (favIds.has(id)) { favIds.delete(id); showToast("Убрано из избранного"); }
+      else { favIds.add(id); showToast("В избранном ❤️"); }
+      saveKey("mhub-v7-favs", [...favIds]);
+      render();
+    }
+
+    function renderStudio() {
+      const all = getAllVideos();
+      const techC = all.filter(v => v.category === "tech").length;
+      const gameC = all.filter(v => v.category === "gaming").length;
+      const fullC = all.filter(v => v.tag !== "Shorts").length;
+      const shortC = all.filter(v => v.tag === "Shorts").length;
+      const maxC = Math.max(techC, gameC, fullC, shortC, 1);
+      document.getElementById("stats-bars").innerHTML = `
+        <div class="bar-row"><div class="bar-lbl"><span>Tech & Android</span><span>${techC}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${techC/maxC*100}%"></div></div></div>
+        <div class="bar-row"><div class="bar-lbl"><span>Игры & Стримы</span><span>${gameC}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${gameC/maxC*100}%"></div></div></div>
+        <div class="bar-row"><div class="bar-lbl"><span>Полные видео</span><span>${fullC}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${fullC/maxC*100}%"></div></div></div>
+        <div class="bar-row"><div class="bar-lbl"><span>Shorts</span><span>${shortC}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${shortC/maxC*100}%"></div></div></div>
+      `;
+
+      const tList = document.getElementById("todo-list");
+      tList.innerHTML = "";
+      todos.forEach(t => {
+        const row = document.createElement("div");
+        row.className = `todo-item ${t.done ? "done" : ""}`;
+        row.innerHTML = `<input type="checkbox" ${t.done ? "checked" : ""} /><span style="flex:1;">${t.text}</span><button type="button" class="del-btn">×</button>`;
+        row.querySelector("input").addEventListener("change", e => {
+          t.done = e.target.checked; saveKey("mhub-v7-todos", todos); renderStudio();
+        });
+        row.querySelector(".del-btn").addEventListener("click", () => {
+          todos = todos.filter(x => x.id !== t.id); saveKey("mhub-v7-todos", todos); renderStudio();
+        });
+        tList.appendChild(row);
+      });
+
+      const pList = document.getElementById("posts-list");
+      pList.innerHTML = "";
+      document.getElementById("ncount").textContent = posts.length;
+      posts.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "post-card";
+        div.innerHTML = `<div class="post-top"><span>📅 ${p.date}</span><button type="button" class="del-btn">×</button></div><div class="post-text">${p.text}</div>`;
+        div.querySelector(".del-btn").addEventListener("click", () => {
+          posts = posts.filter(x => x.id !== p.id); saveKey("mhub-v7-posts", posts); renderStudio();
+        });
+        pList.appendChild(div);
+      });
+
+      const fList = document.getElementById("faq-list");
+      fList.innerHTML = baseData.faqs.map(f => `<details class="faq-item"><summary>${f.q}</summary><p>${f.a}</p></details>`).join("");
+    }
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      const combined = getAllVideos();
+      document.getElementById("stat-videos").textContent = combined.length;
+      document.getElementById("stat-favs").textContent = favIds.size;
+      document.getElementById("stat-custom").textContent = userVideos.length;
+      document.getElementById("stat-views").textContent = Object.values(viewsMap).reduce((a, b) => a + b, 0);
+
+      // Недавние
+      const rBox = document.getElementById("recent-box");
+      const rStrip = document.getElementById("recent-strip");
+      const recObjs = recentIds.map(id => combined.find(v => v.id === id)).filter(Boolean);
+      if (recObjs.length && tab !== "studio") {
+        rBox.classList.remove("hidden");
+        rStrip.innerHTML = "";
+        recObjs.forEach(v => {
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "rec-item";
+          btn.textContent = "▶ " + v.title;
+          btn.addEventListener("click", () => openPlayer(v, combined));
+          rStrip.appendChild(btn);
+        });
+      } else rBox.classList.add("hidden");
+
+      const allVids = combined.filter(v => {
+        if (filter === "fav" && !favIds.has(v.id)) return false;
+        if (filter === "mine" && !v.isUser) return false;
+        if (filter !== "all" && filter !== "fav" && filter !== "mine" && v.category !== filter) return false;
+        if (activeTag && !(v.tags || []).includes(activeTag) && v.tag !== activeTag) return false;
+        return !q || v.title.toLowerCase().includes(q) || v.tag.toLowerCase().includes(q);
+      });
+      const fullVids = allVids.filter(v => v.tag !== "Shorts");
+      const shortVids = allVids.filter(v => v.tag === "Shorts");
+
+      const vBox = document.getElementById("videos");
+      vBox.innerHTML = "";
+      document.getElementById("vcount").textContent = fullVids.length;
+      fullVids.forEach(v => {
+        const isFav = favIds.has(v.id);
+        const views = viewsMap[v.id] || 0;
+        const card = document.createElement("div");
+        card.className = "vcard";
+        const thumbHtml = v.isLocal && v.blob
+          ? `<video src="${URL.createObjectURL(v.blob)}" muted preload="metadata"></video>`
+          : `<img src="https://img.youtube.com/vi/${v.ytId || v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy" />`;
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            ${thumbHtml}
+            <button type="button" class="fav-btn ${isFav ? "active" : ""}">${isFav ? "❤️" : "🤍"}</button>
+            <div class="play-badge"><div class="play-circle">▶</div></div>
+          </div>
+          <div class="vbody">
+            <div>
+              <div class="vmeta"><span class="vtag">${v.isLocal ? "📁 Моё" : v.tag}</span><span>👁 ${views}</span>${(v.tags || []).map(t => `<span>#${t}</span>`).join("")}</div>
+              <div class="vtitle">${v.title}</div>
+            </div>
+            ${v.isUser ? `<button type="button" class="del-btn">Удалить</button>` : ""}
+          </div>
+        `;
+        card.querySelector(".fav-btn").addEventListener("click", e => toggleFav(v.id, e));
+        card.addEventListener("click", e => {
+          if (e.target.closest(".del-btn") || e.target.closest(".fav-btn")) return;
+          openPlayer(v, allVids);
+        });
+        const dBtn = card.querySelector(".del-btn");
+        if (dBtn) dBtn.addEventListener("click", async e => {
+          e.stopPropagation();
+          await deleteVideoFromDB(v.id);
+          userVideos = userVideos.filter(x => x.id !== v.id);
+          render();
+          showToast("Видео удалено");
+        });
+        vBox.appendChild(card);
+      });
+
+      const sBox = document.getElementById("shorts");
+      sBox.innerHTML = "";
+      document.getElementById("scount").textContent = shortVids.length;
+      shortVids.forEach(v => {
+        const isFav = favIds.has(v.id);
+        const views = viewsMap[v.id] || 0;
+        const card = document.createElement("div");
+        card.className = "scard";
+        const thumbHtml = v.isLocal && v.blob
+          ? `<video src="${URL.createObjectURL(v.blob)}" muted preload="metadata"></video>`
+          : `<img src="https://img.youtube.com/vi/${v.ytId || v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy" />`;
+        card.innerHTML = `
+          ${thumbHtml}
+          <button type="button" class="fav-btn ${isFav ? "active" : ""}" style="width:27px;height:27px;font-size:12px;">${isFav ? "❤️" : "🤍"}</button>
+          <div class="scard-overlay">
+            <span class="short-pill">${v.isLocal ? "МОЁ" : "SHORTS"}</span>
+            <div class="splay">▶</div>
+            <div><div class="stitle">${v.title}</div><div class="sviews">👁 ${views}</div></div>
+          </div>
+        `;
+        card.querySelector(".fav-btn").addEventListener("click", e => toggleFav(v.id, e));
+        card.addEventListener("click", e => {
+          if (e.target.closest(".fav-btn")) return;
+          openPlayer(v, allVids);
+        });
+        sBox.appendChild(card);
+      });
+
+      const cBox = document.getElementById("cats");
+      cBox.innerHTML = "";
+      let totalLinks = 0;
+      baseData.categories.forEach(c => {
+        if (filter !== "all" && filter !== "fav" && filter !== "mine" && c.id !== filter) return;
+        const ls = c.links.filter(l => !q || l.label.toLowerCase().includes(q) || l.url.toLowerCase().includes(q));
+        if (!ls.length) return;
+        totalLinks += ls.length;
+        const div = document.createElement("div");
+        div.className = "cat-card";
+        div.innerHTML = `
+          <div class="cat-head"><h3>${c.title}</h3><span class="mini">${c.badge}</span></div>
+          <div class="cat-desc">${c.description}</div>
+          <div class="links">
+            ${ls.map(l => `
+              <div class="lrow">
+                <a href="${l.url}" target="_blank" rel="noopener noreferrer">
+                  <span class="l-icon">${getIcon(l.url)}</span><span class="l-text">${l.label}</span>
+                </a>
+                <button class="copy qr-link-btn" type="button" data-title="${l.label}" data-url="${l.url}" title="QR-код">▦</button>
+                <button class="copy cp-btn" type="button" data-url="${l.url}" title="Копировать">📋</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        cBox.appendChild(div);
+      });
+      document.getElementById("lcount").textContent = totalLinks;
+      cBox.querySelectorAll(".cp-btn").forEach(b => b.addEventListener("click", async () => {
+        playClick();
+        try { await navigator.clipboard.writeText(b.dataset.url); showToast("Скопировано!"); }
+        catch { showToast("Не удалось скопировать"); }
+      }));
+      cBox.querySelectorAll(".qr-link-btn").forEach(b => b.addEventListener("click", () => {
+        playClick(); openQR(b.dataset.title, b.dataset.url);
+      }));
+
+      const showSt = tab === "studio";
+      const showV = (tab === "all" || tab === "videos") && fullVids.length > 0;
+      const showS = (tab === "all" || tab === "videos") && shortVids.length > 0;
+      const showL = (tab === "all" || tab === "links") && totalLinks > 0;
+      document.getElementById("sec-studio").classList.toggle("hidden", !showSt);
+      document.getElementById("sec-videos").classList.toggle("hidden", !showV);
+      document.getElementById("sec-shorts").classList.toggle("hidden", !showS);
+      document.getElementById("sec-links").classList.toggle("hidden", !showL);
+      document.getElementById("empty-state").classList.toggle("hidden", showSt || showV || showS || showL);
+      if (showSt) renderStudio();
+    }
+
+    const uModal = document.getElementById("upload-modal");
+    function openUpload() { playClick(); uModal.classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+    function closeUpload() { uModal.classList.add("hidden"); document.body.style.overflow = ""; }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("title").textContent = baseData.siteTitle;
+      document.getElementById("tagline").textContent = baseData.tagline;
+
+      let st = "dark"; try { st = localStorage.getItem("mhub-v7-theme") || "dark"; } catch(e) {}
+      setTheme(st);
+      let sa = "blue"; try { sa = localStorage.getItem("mhub-v7-accent") || "blue"; } catch(e) {}
+      setAccent(sa);
+
+      loadState();
+      document.getElementById("sfx-btn").classList.toggle("on", sfxEnabled);
+      await initDB();
+      userVideos = await loadVideosFromDB();
+
+      // Кнопки верхнего меню
+      document.getElementById("random-btn").addEventListener("click", () => {
+        const all = getAllVideos();
+        if (all.length) openPlayer(all[Math.floor(Math.random() * all.length)], all);
+      });
+      document.getElementById("snow-btn").addEventListener("click", e => {
+        document.body.classList.toggle("snow-on");
+        e.target.classList.toggle("on");
+        if (document.body.classList.contains("snow-on")) startSnow();
+        else if (snowRaf) cancelAnimationFrame(snowRaf);
+      });
+      document.getElementById("sfx-btn").addEventListener("click", e => {
+        sfxEnabled = !sfxEnabled;
+        e.target.classList.toggle("on", sfxEnabled);
+        localStorage.setItem("mhub-v7-sfx", sfxEnabled ? "1" : "0");
+        showToast(sfxEnabled ? "Звуки включены" : "Звуки выключены");
+      });
+      document.getElementById("compact-btn").addEventListener("click", e => {
+        document.body.classList.toggle("compact");
+        e.target.classList.toggle("on");
+      });
+      document.getElementById("theme-btn").addEventListener("click", () =>
+        setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark")
+      );
+      document.querySelectorAll(".adot").forEach(d => d.addEventListener("click", () => { playClick(); setAccent(d.dataset.acc); }));
+
+      // Пасхалка
+      document.getElementById("avatar-egg").addEventListener("click", () => {
+        eggClicks++;
+        if (eggClicks === 5) {
+          document.body.classList.toggle("disco");
+          showToast(document.body.classList.contains("disco") ? "🎉 Неоновый диско-режим!" : "Диско выключено");
+          eggClicks = 0;
+        }
+      });
+
+      // Автоопределение Shorts при вставке ссылки
+      document.getElementById("vid-url-input").addEventListener("input", e => {
+        if (e.target.value.includes("/shorts/")) document.getElementById("vid-type-input").value = "Shorts";
+      });
+
+      // Студия: заметки, чек-лист, аудио, посты, сброс
+      document.getElementById("notes-area").addEventListener("input", e => {
+        try { localStorage.setItem("mhub-v7-notes", e.target.value); } catch(err) {}
+      });
+      document.getElementById("todo-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const inp = document.getElementById("todo-input");
+        if (!inp.value.trim()) return;
+        todos.unshift({ id: Date.now(), text: inp.value.trim(), done: false });
+        saveKey("mhub-v7-todos", todos); inp.value = ""; renderStudio();
+      });
+      document.getElementById("post-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const inp = document.getElementById("post-input");
+        if (!inp.value.trim()) return;
+        const d = new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+        posts.unshift({ id: Date.now(), date: d, text: inp.value.trim() });
+        saveKey("mhub-v7-posts", posts); inp.value = ""; renderStudio(); showToast("Опубликовано!");
+      });
+      document.getElementById("audio-file-input").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const div = document.createElement("div");
+        div.className = "audio-row";
+        div.innerHTML = `<div style="font-size:12px;font-weight:700;">🎵 ${file.name}</div><audio controls src="${url}"></audio>`;
+        document.getElementById("audio-list").prepend(div);
+        showToast("Аудио добавлено");
+      });
+      document.getElementById("reset-all-btn").addEventListener("click", () => {
+        if (!confirm("Сбросить все настройки, избранное, заметки и просмотры?")) return;
+        localStorage.clear();
+        location.reload();
+      });
+
+      // Скорость и таймер сна
+      document.querySelectorAll(".speed-btn").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll(".speed-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        localVid.playbackRate = parseFloat(b.dataset.spd);
+      }));
+      document.getElementById("sleep-select").addEventListener("change", e => {
+        clearTimeout(sleepTimer);
+        const mins = parseInt(e.target.value, 10);
+        if (mins > 0) {
+          sleepTimer = setTimeout(() => { localVid.pause(); showToast("Таймер сна: пауза"); }, mins * 60000);
+          showToast(`Таймер сна: ${mins} мин`);
+        }
+      });
+      document.getElementById("cinema-btn").addEventListener("click", () => {
+        document.body.classList.toggle("cinema-mode");
+      });
+
+      // QR и Поделиться
+      document.getElementById("qr-vid-btn").addEventListener("click", () => {
+        if (!activeVideoObj) return;
+        openQR(activeVideoObj.title, activeVideoObj.url || location.href);
+      });
+      document.getElementById("qr-close").addEventListener("click", () => document.getElementById("qr-modal").classList.add("hidden"));
+      document.getElementById("share-vid").addEventListener("click", async () => {
+        if (!activeVideoObj) return;
+        const shareUrl = activeVideoObj.url || location.href;
+        if (navigator.share) { try { await navigator.share({ title: activeVideoObj.title, url: shareUrl }); return; } catch(e) {} }
+        try { await navigator.clipboard.writeText(shareUrl); showToast("Ссылка скопирована!"); } catch { showToast("Не удалось"); }
+      });
+
+      // Загрузка
+      document.getElementById("open-upload-top").addEventListener("click", openUpload);
+      document.getElementById("nav-upload").addEventListener("click", openUpload);
+      document.getElementById("upload-close").addEventListener("click", closeUpload);
+      uModal.addEventListener("click", e => { if (e.target === uModal) closeUpload(); });
+      document.querySelectorAll(".mode-btn").forEach(btn => btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        uploadMode = btn.dataset.mode;
+        document.getElementById("field-file").classList.toggle("hidden", uploadMode !== "file");
+        document.getElementById("field-yt").classList.toggle("hidden", uploadMode !== "yt");
+      }));
+      document.getElementById("upload-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        const title = document.getElementById("vid-title-input").value.trim();
+        const tag = document.getElementById("vid-type-input").value;
+        const category = document.getElementById("vid-cat-input").value;
+        if (!title) return;
+        if (uploadMode === "file") {
+          const file = document.getElementById("vid-file-input").files[0];
+          if (!file) { showToast("Выбери видеофайл!"); return; }
+          const item = { id: "local-" + Date.now(), title, tag, category, tags: [tag], isLocal: true, isUser: true, blob: file };
+          try { await saveVideoToDB(item); userVideos.unshift(item); e.target.reset(); closeUpload(); render(); showToast("Опубликовано!"); }
+          catch { showToast("Не хватило памяти"); }
+        } else {
+          const url = document.getElementById("vid-url-input").value.trim();
+          const ytId = extractYtId(url);
+          if (!ytId) { showToast("Неверная ссылка YouTube"); return; }
+          const item = { id: "yt-" + Date.now(), ytId, title, tag, category, tags: [tag], url, isLocal: false, isUser: true };
+          await saveVideoToDB(item); userVideos.unshift(item); e.target.reset(); closeUpload(); render(); showToast("Добавлено!");
+        }
+      });
+
+      // Плеер
+      document.getElementById("player-close").addEventListener("click", closePlayer);
+      document.getElementById("prev-vid").addEventListener("click", () => stepVideo(-1));
+      document.getElementById("next-vid").addEventListener("click", () => stepVideo(1));
+      pModal.addEventListener("click", e => { if (e.target === pModal) closePlayer(); });
+
+      // Поиск + команды
+      document.getElementById("search").addEventListener("input", e => {
+        const val = e.target.value.trim();
+        if (val === "/random") { e.target.value = ""; query = ""; const all = getAllVideos(); if (all.length) openPlayer(all[Math.floor(Math.random() * all.length)], all); return; }
+        if (val === "/upload") { e.target.value = ""; query = ""; openUpload(); return; }
+        if (val === "/fav") { e.target.value = ""; query = ""; filter = "fav"; document.querySelectorAll("#chips .chip").forEach(x => x.classList.toggle("active", x.dataset.f === "fav")); render(); return; }
+        if (val === "/shorts") { e.target.value = ""; query = ""; tab = "videos"; render(); document.getElementById("sec-shorts").scrollIntoView({ behavior: "smooth" }); return; }
+        query = val; render();
+      });
+
+      // Фильтры и теги
+      document.querySelectorAll("#chips .chip").forEach(ch => ch.addEventListener("click", () => {
+        playClick();
+        document.querySelectorAll("#chips .chip").forEach(x => x.classList.remove("active"));
+        ch.classList.add("active"); filter = ch.dataset.f; render();
+      }));
+      document.querySelectorAll("#tag-row .tag-chip").forEach(tc => tc.addEventListener("click", () => {
+        playClick();
+        if (activeTag === tc.dataset.t) { activeTag = ""; tc.classList.remove("active"); }
+        else { document.querySelectorAll("#tag-row .tag-chip").forEach(x => x.classList.remove("active")); activeTag = tc.dataset.t; tc.classList.add("active"); }
+        render();
+      }));
+      document.querySelectorAll("#bottom-nav .nav-btn[data-tab]").forEach(nb => nb.addEventListener("click", () => {
+        playClick();
+        document.querySelectorAll("#bottom-nav .nav-btn").forEach(x => x.classList.remove("active"));
+        nb.classList.add("active"); tab = nb.dataset.tab; render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+
+      render();
+    });
+  </script>
+</body>
+</html>
